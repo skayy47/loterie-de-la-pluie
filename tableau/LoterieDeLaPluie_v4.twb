@@ -1,0 +1,2864 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20263.26.1022.1645                               -->
+<workbook _.fcp.WorkbookFingerprinting.true...author-id='b1362b6f26bf09eccc3bea0f610bd941e3f51702b4c6b0a08af3fa4bfffd8c25' _.fcp.WorkbookFingerprinting.true...creator-author-id='b1362b6f26bf09eccc3bea0f610bd941e3f51702b4c6b0a08af3fa4bfffd8c25' _.fcp.WorkbookFingerprinting.true...creator-license-type='free' _.fcp.WorkbookFingerprinting.true...creator-machine-id='0bd377b482c4990faea083bb232e5ba16263fe5c0202a9a4cfc1fc5563a860a7' _.fcp.WorkbookFingerprinting.true...license-type='free' _.fcp.WorkbookFingerprinting.true...machine-id='0bd377b482c4990faea083bb232e5ba16263fe5c0202a9a4cfc1fc5563a860a7' original-version='18.1' source-build='2026.3.0 (20263.26.1022.1645)' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AnimationOnByDefault />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelRelationshipPerfOptions />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SheetIdentifierTracking />
+    <WindowsPersistSimpleIdentifiers />
+    <_.fcp.WorkbookFingerprinting.true...WorkbookFingerprinting />
+  </document-format-change-manifest>
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource hasconnection='false' inline='true' name='Parameters' version='18.1'>
+      <aliases enabled='yes' />
+      <column caption='Culture' datatype='string' name='[Param_culture]' param-domain-type='list' role='measure' type='nominal' value='&quot;Blé&quot;'>
+        <calculation class='tableau' formula='&quot;Blé&quot;' />
+        <members>
+          <member value='"Amandes"' />
+          <member value='"Blé"' />
+          <member value='"Dattes"' />
+          <member value='"Maïs"' />
+          <member value='"Olives"' />
+          <member value='"Oranges"' />
+          <member value='"Orge"' />
+          <member value='"Pommes de terre"' />
+          <member value='"Raisins"' />
+          <member value='"Tomates"' />
+        </members>
+      </column>
+      <column caption='Pays' datatype='string' name='[Param_pays]' param-domain-type='list' role='measure' type='nominal' value='&quot;Maroc&quot;'>
+        <calculation class='tableau' formula='&quot;Maroc&quot;' />
+        <members>
+          <member value='"Algérie"' />
+          <member value='"Arabie saoudite"' />
+          <member value='"Chypre"' />
+          <member value='"Égypte"' />
+          <member value='"Espagne"' />
+          <member value='"France"' />
+          <member value='"Grèce"' />
+          <member value='"Irak"' />
+          <member value='"Iran"' />
+          <member value='"Israël"' />
+          <member value='"Italie"' />
+          <member value='"Jordanie"' />
+          <member value='"Liban"' />
+          <member value='"Libye"' />
+          <member value='"Maroc"' />
+          <member value='"Portugal"' />
+          <member value='"Syrie"' />
+          <member value='"Tunisie"' />
+          <member value='"Türkiye"' />
+        </members>
+      </column>
+    </datasource>
+    <datasource caption='fait_production (dw.fait_production)+ (dw_pluie)' inline='true' name='federated.1guijda0kpjcnn10q7ix201rtru6' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='localhost' name='sqlserver.1md6vp31t382qy17qvljj07z6xva'>
+            <connection application-intent='false' authentication='sspi' class='sqlserver' dbname='dw_pluie' multi-subnet-failover='false' odbc-native-protocol='yes' one-time-sql='' server='localhost' />
+          </named-connection>
+        </named-connections>
+        <relation type='collection'>
+          <relation connection='sqlserver.1md6vp31t382qy17qvljj07z6xva' name='fait_production' table='[dw].[fait_production]' type='table' />
+          <relation connection='sqlserver.1md6vp31t382qy17qvljj07z6xva' name='dim_culture' table='[dw].[dim_culture]' type='table' />
+          <relation connection='sqlserver.1md6vp31t382qy17qvljj07z6xva' name='dim_pays' table='[dw].[dim_pays]' type='table' />
+          <relation connection='sqlserver.1md6vp31t382qy17qvljj07z6xva' name='dim_qualite' table='[dw].[dim_qualite]' type='table' />
+          <relation connection='sqlserver.1md6vp31t382qy17qvljj07z6xva' name='dim_temps' table='[dw].[dim_temps]' type='table' />
+          <relation connection='sqlserver.1md6vp31t382qy17qvljj07z6xva' name='fait_climat_campagne' table='[dw].[fait_climat_campagne]' type='table' />
+        </relation>
+        <cols>
+          <map key='[annee]' value='[dim_temps].[annee]' />
+          <map key='[annee_sk (dim_temps)]' value='[dim_temps].[annee_sk]' />
+          <map key='[annee_sk (fait_climat_campagne)]' value='[fait_climat_campagne].[annee_sk]' />
+          <map key='[annee_sk]' value='[fait_production].[annee_sk]' />
+          <map key='[anomalie_pct]' value='[fait_climat_campagne].[anomalie_pct]' />
+          <map key='[campagne]' value='[dim_temps].[campagne]' />
+          <map key='[classe]' value='[fait_climat_campagne].[classe]' />
+          <map key='[culture_sk (dim_culture)]' value='[dim_culture].[culture_sk]' />
+          <map key='[culture_sk]' value='[fait_production].[culture_sk]' />
+          <map key='[decennie]' value='[dim_temps].[decennie]' />
+          <map key='[famille]' value='[dim_culture].[famille]' />
+          <map key='[fao_code]' value='[dim_pays].[fao_code]' />
+          <map key='[fao_item_code]' value='[dim_culture].[fao_item_code]' />
+          <map key='[flag]' value='[dim_qualite].[flag]' />
+          <map key='[iso3]' value='[dim_pays].[iso3]' />
+          <map key='[libelle]' value='[dim_qualite].[libelle]' />
+          <map key='[nom_fr (dim_culture)]' value='[dim_culture].[nom_fr]' />
+          <map key='[nom_fr]' value='[dim_pays].[nom_fr]' />
+          <map key='[pays_sk (dim_pays)]' value='[dim_pays].[pays_sk]' />
+          <map key='[pays_sk (fait_climat_campagne)]' value='[fait_climat_campagne].[pays_sk]' />
+          <map key='[pays_sk]' value='[fait_production].[pays_sk]' />
+          <map key='[pluie_mm]' value='[fait_climat_campagne].[pluie_mm]' />
+          <map key='[production_t]' value='[fait_production].[production_t]' />
+          <map key='[qualite_sk (dim_qualite)]' value='[dim_qualite].[qualite_sk]' />
+          <map key='[qualite_sk]' value='[fait_production].[qualite_sk]' />
+          <map key='[region]' value='[dim_pays].[region]' />
+          <map key='[rendement_calcule]' value='[fait_production].[rendement_calcule]' />
+          <map key='[rendement_kg_ha]' value='[fait_production].[rendement_kg_ha]' />
+          <map key='[superficie_ha]' value='[fait_production].[superficie_ha]' />
+        </cols>
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>pays_sk</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[pays_sk]</local-name>
+            <parent-name>[fait_production]</parent-name>
+            <remote-alias>pays_sk</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[fait_production (dw.fait_production)_BA04DA38E0164586A8BF42B682627DD9]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>culture_sk</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[culture_sk]</local-name>
+            <parent-name>[fait_production]</parent-name>
+            <remote-alias>culture_sk</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[fait_production (dw.fait_production)_BA04DA38E0164586A8BF42B682627DD9]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annee_sk</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[annee_sk]</local-name>
+            <parent-name>[fait_production]</parent-name>
+            <remote-alias>annee_sk</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[fait_production (dw.fait_production)_BA04DA38E0164586A8BF42B682627DD9]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>qualite_sk</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[qualite_sk]</local-name>
+            <parent-name>[fait_production]</parent-name>
+            <remote-alias>qualite_sk</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[fait_production (dw.fait_production)_BA04DA38E0164586A8BF42B682627DD9]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>superficie_ha</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[superficie_ha]</local-name>
+            <parent-name>[fait_production]</parent-name>
+            <remote-alias>superficie_ha</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>18</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <object-id>[fait_production (dw.fait_production)_BA04DA38E0164586A8BF42B682627DD9]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>production_t</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[production_t]</local-name>
+            <parent-name>[fait_production]</parent-name>
+            <remote-alias>production_t</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>18</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <object-id>[fait_production (dw.fait_production)_BA04DA38E0164586A8BF42B682627DD9]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>rendement_kg_ha</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[rendement_kg_ha]</local-name>
+            <parent-name>[fait_production]</parent-name>
+            <remote-alias>rendement_kg_ha</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>12</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <object-id>[fait_production (dw.fait_production)_BA04DA38E0164586A8BF42B682627DD9]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>rendement_calcule</remote-name>
+            <remote-type>11</remote-type>
+            <local-name>[rendement_calcule]</local-name>
+            <parent-name>[fait_production]</parent-name>
+            <remote-alias>rendement_calcule</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>boolean</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_BIT&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_BIT&quot;</attribute>
+            </attributes>
+            <object-id>[fait_production (dw.fait_production)_BA04DA38E0164586A8BF42B682627DD9]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>culture_sk</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[culture_sk (dim_culture)]</local-name>
+            <parent-name>[dim_culture]</parent-name>
+            <remote-alias>culture_sk</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[dim_culture (dw.dim_culture)_936008A796BC45AABAB904ADD9923F0C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>fao_item_code</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[fao_item_code]</local-name>
+            <parent-name>[dim_culture]</parent-name>
+            <remote-alias>fao_item_code</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[dim_culture (dw.dim_culture)_936008A796BC45AABAB904ADD9923F0C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>nom_fr</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[nom_fr (dim_culture)]</local-name>
+            <parent-name>[dim_culture]</parent-name>
+            <remote-alias>nom_fr</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>40</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='0' name='LROOT' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_WVARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_WCHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[dim_culture (dw.dim_culture)_936008A796BC45AABAB904ADD9923F0C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>famille</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[famille]</local-name>
+            <parent-name>[dim_culture]</parent-name>
+            <remote-alias>famille</remote-alias>
+            <ordinal>13</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>30</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='0' name='LROOT' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_WVARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_WCHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[dim_culture (dw.dim_culture)_936008A796BC45AABAB904ADD9923F0C]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>pays_sk</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[pays_sk (dim_pays)]</local-name>
+            <parent-name>[dim_pays]</parent-name>
+            <remote-alias>pays_sk</remote-alias>
+            <ordinal>15</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[dim_pays (dw.dim_pays)_5ED1CF5C2EFB4DA987B7311FE80EB53E]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>fao_code</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[fao_code]</local-name>
+            <parent-name>[dim_pays]</parent-name>
+            <remote-alias>fao_code</remote-alias>
+            <ordinal>16</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[dim_pays (dw.dim_pays)_5ED1CF5C2EFB4DA987B7311FE80EB53E]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>iso3</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[iso3]</local-name>
+            <parent-name>[dim_pays]</parent-name>
+            <remote-alias>iso3</remote-alias>
+            <ordinal>17</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>3</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='0' name='LROOT' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_CHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_CHAR&quot;</attribute>
+            </attributes>
+            <object-id>[dim_pays (dw.dim_pays)_5ED1CF5C2EFB4DA987B7311FE80EB53E]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>nom_fr</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[nom_fr]</local-name>
+            <parent-name>[dim_pays]</parent-name>
+            <remote-alias>nom_fr</remote-alias>
+            <ordinal>18</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>60</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='0' name='LROOT' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_WVARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_WCHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[dim_pays (dw.dim_pays)_5ED1CF5C2EFB4DA987B7311FE80EB53E]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>region</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[region]</local-name>
+            <parent-name>[dim_pays]</parent-name>
+            <remote-alias>region</remote-alias>
+            <ordinal>19</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>30</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='0' name='LROOT' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_WVARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_WCHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[dim_pays (dw.dim_pays)_5ED1CF5C2EFB4DA987B7311FE80EB53E]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>qualite_sk</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[qualite_sk (dim_qualite)]</local-name>
+            <parent-name>[dim_qualite]</parent-name>
+            <remote-alias>qualite_sk</remote-alias>
+            <ordinal>21</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[dim_qualite (dw.dim_qualite)_0B397D8037F14D3C82E9E553456E47C8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>flag</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[flag]</local-name>
+            <parent-name>[dim_qualite]</parent-name>
+            <remote-alias>flag</remote-alias>
+            <ordinal>22</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>4</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='0' name='LROOT' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_WVARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_WCHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[dim_qualite (dw.dim_qualite)_0B397D8037F14D3C82E9E553456E47C8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>libelle</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[libelle]</local-name>
+            <parent-name>[dim_qualite]</parent-name>
+            <remote-alias>libelle</remote-alias>
+            <ordinal>23</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>120</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='0' name='LROOT' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_WVARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_WCHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[dim_qualite (dw.dim_qualite)_0B397D8037F14D3C82E9E553456E47C8]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annee_sk</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[annee_sk (dim_temps)]</local-name>
+            <parent-name>[dim_temps]</parent-name>
+            <remote-alias>annee_sk</remote-alias>
+            <ordinal>25</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[dim_temps (dw.dim_temps)_F50FF7EA113E44D194C87732F2CB7AD2]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annee</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[annee]</local-name>
+            <parent-name>[dim_temps]</parent-name>
+            <remote-alias>annee</remote-alias>
+            <ordinal>26</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[dim_temps (dw.dim_temps)_F50FF7EA113E44D194C87732F2CB7AD2]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>decennie</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[decennie]</local-name>
+            <parent-name>[dim_temps]</parent-name>
+            <remote-alias>decennie</remote-alias>
+            <ordinal>27</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>10</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='0' name='LROOT' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_WVARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_WCHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[dim_temps (dw.dim_temps)_F50FF7EA113E44D194C87732F2CB7AD2]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>campagne</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[campagne]</local-name>
+            <parent-name>[dim_temps]</parent-name>
+            <remote-alias>campagne</remote-alias>
+            <ordinal>28</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>9</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='0' name='LROOT' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_WVARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_WCHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[dim_temps (dw.dim_temps)_F50FF7EA113E44D194C87732F2CB7AD2]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>pays_sk</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[pays_sk (fait_climat_campagne)]</local-name>
+            <parent-name>[fait_climat_campagne]</parent-name>
+            <remote-alias>pays_sk</remote-alias>
+            <ordinal>30</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[fait_climat_campagne (dw.fait_climat_campagne)_FCC2FC7CBA9940B48A0F7E1EE74543B7]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annee_sk</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[annee_sk (fait_climat_campagne)]</local-name>
+            <parent-name>[fait_climat_campagne]</parent-name>
+            <remote-alias>annee_sk</remote-alias>
+            <ordinal>31</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <contains-null>false</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_INTEGER&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_SLONG&quot;</attribute>
+            </attributes>
+            <object-id>[fait_climat_campagne (dw.fait_climat_campagne)_FCC2FC7CBA9940B48A0F7E1EE74543B7]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>pluie_mm</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[pluie_mm]</local-name>
+            <parent-name>[fait_climat_campagne]</parent-name>
+            <remote-alias>pluie_mm</remote-alias>
+            <ordinal>32</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>10</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <object-id>[fait_climat_campagne (dw.fait_climat_campagne)_FCC2FC7CBA9940B48A0F7E1EE74543B7]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>anomalie_pct</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[anomalie_pct]</local-name>
+            <parent-name>[fait_climat_campagne]</parent-name>
+            <remote-alias>anomalie_pct</remote-alias>
+            <ordinal>33</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <precision>7</precision>
+            <scale>2</scale>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_DECIMAL&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_NUMERIC&quot;</attribute>
+            </attributes>
+            <object-id>[fait_climat_campagne (dw.fait_climat_campagne)_FCC2FC7CBA9940B48A0F7E1EE74543B7]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>classe</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[classe]</local-name>
+            <parent-name>[fait_climat_campagne]</parent-name>
+            <remote-alias>classe</remote-alias>
+            <ordinal>34</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <width>10</width>
+            <contains-null>true</contains-null>
+            <padded-semantics>true</padded-semantics>
+            <collation flag='0' name='LROOT' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;SQL_WVARCHAR&quot;</attribute>
+              <attribute datatype='string' name='DebugWireType'>&quot;SQL_C_WCHAR&quot;</attribute>
+              <attribute datatype='string' name='TypeIsVarchar'>&quot;true&quot;</attribute>
+            </attributes>
+            <object-id>[fait_climat_campagne (dw.fait_climat_campagne)_FCC2FC7CBA9940B48A0F7E1EE74543B7]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='dim_culture' datatype='table' name='[__tableau_internal_object_id__].[dim_culture (dw.dim_culture)_936008A796BC45AABAB904ADD9923F0C]' role='measure' type='quantitative' />
+      <column caption='dim_pays' datatype='table' name='[__tableau_internal_object_id__].[dim_pays (dw.dim_pays)_5ED1CF5C2EFB4DA987B7311FE80EB53E]' role='measure' type='quantitative' />
+      <column caption='dim_qualite' datatype='table' name='[__tableau_internal_object_id__].[dim_qualite (dw.dim_qualite)_0B397D8037F14D3C82E9E553456E47C8]' role='measure' type='quantitative' />
+      <column caption='dim_temps' datatype='table' name='[__tableau_internal_object_id__].[dim_temps (dw.dim_temps)_F50FF7EA113E44D194C87732F2CB7AD2]' role='measure' type='quantitative' />
+      <column caption='fait_climat_campagne' datatype='table' name='[__tableau_internal_object_id__].[fait_climat_campagne (dw.fait_climat_campagne)_FCC2FC7CBA9940B48A0F7E1EE74543B7]' role='measure' type='quantitative' />
+      <column caption='fait_production' datatype='table' name='[__tableau_internal_object_id__].[fait_production (dw.fait_production)_BA04DA38E0164586A8BF42B682627DD9]' role='measure' type='quantitative' />
+      <column caption='Annee' datatype='integer' name='[annee]' role='measure' type='quantitative' />
+      <column aggregation='Sum' caption='Annee Sk (Dim Temps)' datatype='integer' name='[annee_sk (dim_temps)]' role='dimension' type='ordinal' />
+      <column aggregation='Sum' caption='Annee Sk (Fait Climat Campagne)' datatype='integer' name='[annee_sk (fait_climat_campagne)]' role='dimension' type='ordinal' />
+      <column aggregation='Sum' caption='Annee Sk' datatype='integer' name='[annee_sk]' role='dimension' type='ordinal' />
+      <column caption='Anomalie Pct' datatype='real' name='[anomalie_pct]' role='measure' type='quantitative' />
+      <column caption='Campagne' datatype='string' name='[campagne]' role='dimension' type='nominal' />
+      <column caption='Classe' datatype='string' name='[classe]' role='dimension' type='nominal' />
+      <column aggregation='Sum' caption='Culture Sk (Dim Culture)' datatype='integer' name='[culture_sk (dim_culture)]' role='dimension' type='ordinal' />
+      <column aggregation='Sum' caption='Culture Sk' datatype='integer' name='[culture_sk]' role='dimension' type='ordinal' />
+      <column caption='Decennie' datatype='string' name='[decennie]' role='dimension' type='nominal' />
+      <column caption='Famille' datatype='string' name='[famille]' role='dimension' type='nominal' />
+      <column caption='Fao Code' datatype='integer' name='[fao_code]' role='dimension' type='ordinal' />
+      <column caption='Fao Item Code' datatype='integer' name='[fao_item_code]' role='dimension' type='ordinal' />
+      <column caption='Flag' datatype='string' name='[flag]' role='dimension' type='nominal' />
+      <column caption='Iso3' datatype='string' name='[iso3]' role='dimension' type='nominal' />
+      <column caption='Libelle' datatype='string' name='[libelle]' role='dimension' type='nominal' />
+      <column caption='Nom Fr (Dim Culture)' datatype='string' name='[nom_fr (dim_culture)]' role='dimension' type='nominal' />
+      <column caption='Nom Fr' datatype='string' name='[nom_fr]' role='dimension' type='nominal' />
+      <column aggregation='Sum' caption='Pays Sk (Dim Pays)' datatype='integer' name='[pays_sk (dim_pays)]' role='dimension' type='ordinal' />
+      <column aggregation='Sum' caption='Pays Sk (Fait Climat Campagne)' datatype='integer' name='[pays_sk (fait_climat_campagne)]' role='dimension' type='ordinal' />
+      <column aggregation='Sum' caption='Pays Sk' datatype='integer' name='[pays_sk]' role='dimension' type='ordinal' />
+      <column caption='Pluie Mm' datatype='real' name='[pluie_mm]' role='measure' type='quantitative' />
+      <column caption='Production de blé (t)' datatype='real' default-format='n#,##0' name='[production_t]' role='measure' type='quantitative' />
+      <column aggregation='Sum' caption='Qualite Sk (Dim Qualite)' datatype='integer' name='[qualite_sk (dim_qualite)]' role='dimension' type='ordinal' />
+      <column aggregation='Sum' caption='Qualite Sk' datatype='integer' name='[qualite_sk]' role='dimension' type='ordinal' />
+      <column caption='Region' datatype='string' name='[region]' role='dimension' type='nominal' />
+      <column caption='Rendement Calcule' datatype='boolean' name='[rendement_calcule]' role='dimension' type='nominal' />
+      <column caption='Rendement Kg Ha' datatype='real' name='[rendement_kg_ha]' role='measure' type='quantitative' />
+      <column caption='Superficie Ha' datatype='real' name='[superficie_ha]' role='measure' type='quantitative' />
+      <column-instance column='[classe]' derivation='None' name='[none:classe:nk]' pivot='key' type='nominal' />
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <style>
+        <style-rule element='mark'>
+          <encoding attr='color' field='[none:classe:nk]' type='palette'>
+            <map to='#94a3b8'>
+              <bucket>&quot;Humide&quot;</bucket>
+            </map>
+            <map to='#c2410c'>
+              <bucket>&quot;Sèche&quot;</bucket>
+            </map>
+            <map to='#cbd5e1'>
+              <bucket>&quot;Normale&quot;</bucket>
+            </map>
+          </encoding>
+        </style-rule>
+      </style>
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;Marruecos&quot;' />
+      </semantic-values>
+      <object-graph>
+        <objects>
+          <object caption='dim_culture' id='dim_culture (dw.dim_culture)_936008A796BC45AABAB904ADD9923F0C'>
+            <properties context=''>
+              <relation connection='sqlserver.1md6vp31t382qy17qvljj07z6xva' name='dim_culture' table='[dw].[dim_culture]' type='table' />
+            </properties>
+          </object>
+          <object caption='dim_pays' id='dim_pays (dw.dim_pays)_5ED1CF5C2EFB4DA987B7311FE80EB53E'>
+            <properties context=''>
+              <relation connection='sqlserver.1md6vp31t382qy17qvljj07z6xva' name='dim_pays' table='[dw].[dim_pays]' type='table' />
+            </properties>
+          </object>
+          <object caption='dim_qualite' id='dim_qualite (dw.dim_qualite)_0B397D8037F14D3C82E9E553456E47C8'>
+            <properties context=''>
+              <relation connection='sqlserver.1md6vp31t382qy17qvljj07z6xva' name='dim_qualite' table='[dw].[dim_qualite]' type='table' />
+            </properties>
+          </object>
+          <object caption='dim_temps' id='dim_temps (dw.dim_temps)_F50FF7EA113E44D194C87732F2CB7AD2'>
+            <properties context=''>
+              <relation connection='sqlserver.1md6vp31t382qy17qvljj07z6xva' name='dim_temps' table='[dw].[dim_temps]' type='table' />
+            </properties>
+          </object>
+          <object caption='fait_climat_campagne' id='fait_climat_campagne (dw.fait_climat_campagne)_FCC2FC7CBA9940B48A0F7E1EE74543B7'>
+            <properties context=''>
+              <relation connection='sqlserver.1md6vp31t382qy17qvljj07z6xva' name='fait_climat_campagne' table='[dw].[fait_climat_campagne]' type='table' />
+            </properties>
+          </object>
+          <object caption='fait_production' id='fait_production (dw.fait_production)_BA04DA38E0164586A8BF42B682627DD9'>
+            <properties context=''>
+              <relation connection='sqlserver.1md6vp31t382qy17qvljj07z6xva' name='fait_production' table='[dw].[fait_production]' type='table' />
+            </properties>
+          </object>
+        </objects>
+        <relationships>
+          <relationship>
+            <expression op='='>
+              <expression op='[culture_sk]' />
+              <expression op='[culture_sk (dim_culture)]' />
+            </expression>
+            <first-end-point guaranteed-value='true' is-db-set-guaranteed-value='true' object-id='fait_production (dw.fait_production)_BA04DA38E0164586A8BF42B682627DD9' />
+            <second-end-point is-db-set-unique-key='true' object-id='dim_culture (dw.dim_culture)_936008A796BC45AABAB904ADD9923F0C' unique-key='true' />
+          </relationship>
+          <relationship>
+            <expression op='='>
+              <expression op='[pays_sk]' />
+              <expression op='[pays_sk (dim_pays)]' />
+            </expression>
+            <first-end-point guaranteed-value='true' is-db-set-guaranteed-value='true' object-id='fait_production (dw.fait_production)_BA04DA38E0164586A8BF42B682627DD9' />
+            <second-end-point is-db-set-unique-key='true' object-id='dim_pays (dw.dim_pays)_5ED1CF5C2EFB4DA987B7311FE80EB53E' unique-key='true' />
+          </relationship>
+          <relationship>
+            <expression op='='>
+              <expression op='[qualite_sk]' />
+              <expression op='[qualite_sk (dim_qualite)]' />
+            </expression>
+            <first-end-point object-id='fait_production (dw.fait_production)_BA04DA38E0164586A8BF42B682627DD9' />
+            <second-end-point is-db-set-unique-key='true' object-id='dim_qualite (dw.dim_qualite)_0B397D8037F14D3C82E9E553456E47C8' unique-key='true' />
+          </relationship>
+          <relationship>
+            <expression op='='>
+              <expression op='[annee_sk]' />
+              <expression op='[annee_sk (dim_temps)]' />
+            </expression>
+            <first-end-point guaranteed-value='true' is-db-set-guaranteed-value='true' object-id='fait_production (dw.fait_production)_BA04DA38E0164586A8BF42B682627DD9' />
+            <second-end-point is-db-set-unique-key='true' object-id='dim_temps (dw.dim_temps)_F50FF7EA113E44D194C87732F2CB7AD2' unique-key='true' />
+          </relationship>
+          <relationship>
+            <expression op='AND'>
+              <expression op='='>
+                <expression op='[pays_sk]' />
+                <expression op='[pays_sk (fait_climat_campagne)]' />
+              </expression>
+              <expression op='='>
+                <expression op='[annee_sk]' />
+                <expression op='[annee_sk (fait_climat_campagne)]' />
+              </expression>
+            </expression>
+            <first-end-point object-id='fait_production (dw.fait_production)_BA04DA38E0164586A8BF42B682627DD9' />
+            <second-end-point is-db-set-unique-key='true' object-id='fait_climat_campagne (dw.fait_climat_campagne)_FCC2FC7CBA9940B48A0F7E1EE74543B7' unique-key='true' />
+          </relationship>
+        </relationships>
+      </object-graph>
+    </datasource>
+    <datasource caption="v_tab_choc" inline='true' name='federated.lp_choc' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='localhost' name='sqlserver.lp_choc'>
+            <connection application-intent='false' authentication='sspi' class='sqlserver' dbname='dw_pluie' multi-subnet-failover='false' odbc-native-protocol='yes' one-time-sql='' server='localhost' />
+          </named-connection>
+        </named-connections>
+        <relation connection='sqlserver.lp_choc' name='v_tab_choc' table='[dw].[v_tab_choc]' type='table' />
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>chute_txt</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[chute_txt]</local-name>
+            <parent-name>[v_tab_choc]</parent-name>
+            <remote-alias>chute_txt</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_tab_choc_CHOCOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>avant_txt</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[avant_txt]</local-name>
+            <parent-name>[v_tab_choc]</parent-name>
+            <remote-alias>avant_txt</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_tab_choc_CHOCOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>apres_txt</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[apres_txt]</local-name>
+            <parent-name>[v_tab_choc]</parent-name>
+            <remote-alias>apres_txt</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_tab_choc_CHOCOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>chute_pct</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[chute_pct]</local-name>
+            <parent-name>[v_tab_choc]</parent-name>
+            <remote-alias>chute_pct</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_tab_choc_CHOCOBJ]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption="Chute" datatype='string' name='[chute_txt]' role='dimension' type='nominal' />
+      <column caption="Avant" datatype='string' name='[avant_txt]' role='dimension' type='nominal' />
+      <column caption="Après" datatype='string' name='[apres_txt]' role='dimension' type='nominal' />
+      <column caption="Chute (%)" datatype='real' default-format="n#,##0.0" name='[chute_pct]' role='measure' type='quantitative' />
+
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+
+      <object-graph>
+        <objects>
+          <object caption='v_tab_choc' id='v_tab_choc_CHOCOBJ'>
+            <properties context=''>
+              <relation connection='sqlserver.lp_choc' name='v_tab_choc' table='[dw].[v_tab_choc]' type='table' />
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+    <datasource caption="v_tab_production" inline='true' name='federated.lp_prod' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='localhost' name='sqlserver.lp_prod'>
+            <connection application-intent='false' authentication='sspi' class='sqlserver' dbname='dw_pluie' multi-subnet-failover='false' odbc-native-protocol='yes' one-time-sql='' server='localhost' />
+          </named-connection>
+        </named-connections>
+        <relation connection='sqlserver.lp_prod' name='v_tab_production' table='[dw].[v_tab_production]' type='table' />
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>pays</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[pays]</local-name>
+            <parent-name>[v_tab_production]</parent-name>
+            <remote-alias>pays</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_tab_production_PRODOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>iso3</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[iso3]</local-name>
+            <parent-name>[v_tab_production]</parent-name>
+            <remote-alias>iso3</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_tab_production_PRODOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>region</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[region]</local-name>
+            <parent-name>[v_tab_production]</parent-name>
+            <remote-alias>region</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_tab_production_PRODOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>culture</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[culture]</local-name>
+            <parent-name>[v_tab_production]</parent-name>
+            <remote-alias>culture</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_tab_production_PRODOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annee</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[annee]</local-name>
+            <parent-name>[v_tab_production]</parent-name>
+            <remote-alias>annee</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_tab_production_PRODOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>campagne</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[campagne]</local-name>
+            <parent-name>[v_tab_production]</parent-name>
+            <remote-alias>campagne</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_tab_production_PRODOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>production_t</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[production_t]</local-name>
+            <parent-name>[v_tab_production]</parent-name>
+            <remote-alias>production_t</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_tab_production_PRODOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>superficie_ha</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[superficie_ha]</local-name>
+            <parent-name>[v_tab_production]</parent-name>
+            <remote-alias>superficie_ha</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_tab_production_PRODOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>rendement_kg_ha</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[rendement_kg_ha]</local-name>
+            <parent-name>[v_tab_production]</parent-name>
+            <remote-alias>rendement_kg_ha</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_tab_production_PRODOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>prix_usd_t</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[prix_usd_t]</local-name>
+            <parent-name>[v_tab_production]</parent-name>
+            <remote-alias>prix_usd_t</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_tab_production_PRODOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>classe_climat</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[classe_climat]</local-name>
+            <parent-name>[v_tab_production]</parent-name>
+            <remote-alias>classe_climat</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_tab_production_PRODOBJ]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption="Pays" datatype='string' name='[pays]' role='dimension' type='nominal' />
+      <column caption="ISO3" datatype='string' name='[iso3]' role='dimension' semantic-role='[Country].[ISO3166_3]' type='nominal' />
+      <column caption="Région" datatype='string' name='[region]' role='dimension' type='nominal' />
+      <column caption="Culture" datatype='string' name='[culture]' role='dimension' type='nominal' />
+      <column caption="Année" datatype='integer' name='[annee]' role='dimension' type='ordinal' />
+      <column caption="Campagne" datatype='string' name='[campagne]' role='dimension' type='nominal' />
+      <column caption="Production (t)" datatype='real' default-format="n#,##0" name='[production_t]' role='measure' type='quantitative' />
+      <column caption="Superficie (ha)" datatype='real' default-format="n#,##0" name='[superficie_ha]' role='measure' type='quantitative' />
+      <column caption="Rendement (kg/ha)" datatype='real' default-format="n#,##0" name='[rendement_kg_ha]' role='measure' type='quantitative' />
+      <column caption="Prix producteur (USD/t)" datatype='real' default-format="n#,##0" name='[prix_usd_t]' role='measure' type='quantitative' />
+      <column caption="Classe climatique" datatype='string' name='[classe_climat]' role='dimension' type='nominal' />
+      <column caption="Filtre culture" datatype='boolean' name='[Calc_fculture]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula="[culture] = [Parameters].[Param_culture]" />
+      </column>
+      <column caption="Filtre pays" datatype='boolean' name='[Calc_fpays]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula="[pays] = [Parameters].[Param_pays]" />
+      </column>
+
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <style>
+      <style-rule element='mark'>
+        <encoding attr='color' field='[:Measure Names]' type='palette'>
+          <map to='#CBD5E1'>
+            <bucket>&quot;[federated.lp_prod].[sum:production_t:qk]&quot;</bucket>
+          </map>
+          <map to='#C2410C'>
+            <bucket>&quot;[federated.lp_prod].[avg:prix_usd_t:qk]&quot;</bucket>
+          </map>
+        </encoding>
+      </style-rule>
+      </style>
+      <object-graph>
+        <objects>
+          <object caption='v_tab_production' id='v_tab_production_PRODOBJ'>
+            <properties context=''>
+              <relation connection='sqlserver.lp_prod' name='v_tab_production' table='[dw].[v_tab_production]' type='table' />
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+    <datasource caption="v_carte" inline='true' name='federated.lp_carte' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='localhost' name='sqlserver.lp_carte'>
+            <connection application-intent='false' authentication='sspi' class='sqlserver' dbname='dw_pluie' multi-subnet-failover='false' odbc-native-protocol='yes' one-time-sql='' server='localhost' />
+          </named-connection>
+        </named-connections>
+        <relation connection='sqlserver.lp_carte' name='v_carte' table='[dw].[v_carte]' type='table' />
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>iso3</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[iso3]</local-name>
+            <parent-name>[v_carte]</parent-name>
+            <remote-alias>iso3</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_carte_CARTEOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>pays</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[pays]</local-name>
+            <parent-name>[v_carte]</parent-name>
+            <remote-alias>pays</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_carte_CARTEOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>region</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[region]</local-name>
+            <parent-name>[v_carte]</parent-name>
+            <remote-alias>region</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_carte_CARTEOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>volatilite_ble_pct</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[volatilite_ble_pct]</local-name>
+            <parent-name>[v_carte]</parent-name>
+            <remote-alias>volatilite_ble_pct</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_carte_CARTEOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>variabilite_pct</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[variabilite_pct]</local-name>
+            <parent-name>[v_carte]</parent-name>
+            <remote-alias>variabilite_pct</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_carte_CARTEOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>pluie_moy_mm</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[pluie_moy_mm]</local-name>
+            <parent-name>[v_carte]</parent-name>
+            <remote-alias>pluie_moy_mm</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_carte_CARTEOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>part_irriguee_pct</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[part_irriguee_pct]</local-name>
+            <parent-name>[v_carte]</parent-name>
+            <remote-alias>part_irriguee_pct</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_carte_CARTEOBJ]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption="ISO3" datatype='string' name='[iso3]' role='dimension' semantic-role='[Country].[ISO3166_3]' type='nominal' />
+      <column caption="Pays" datatype='string' name='[pays]' role='dimension' type='nominal' />
+      <column caption="Région" datatype='string' name='[region]' role='dimension' type='nominal' />
+      <column caption="Volatilité du blé (%)" datatype='real' default-format="n#,##0.0" name='[volatilite_ble_pct]' role='measure' type='quantitative' />
+      <column caption="Variabilité de la pluie (%)" datatype='real' default-format="n#,##0.0" name='[variabilite_pct]' role='measure' type='quantitative' />
+      <column caption="Pluie moyenne (mm/an)" datatype='integer' default-format="n#,##0" name='[pluie_moy_mm]' role='measure' type='quantitative' />
+      <column caption="Part irriguée (%)" datatype='real' default-format="n#,##0.0" name='[part_irriguee_pct]' role='measure' type='quantitative' />
+      <column caption="Groupe" datatype='string' name='[Calc_groupe]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF [pays]="Maroc" THEN "Maroc" ELSEIF [pays]="Égypte" THEN "Égypte" ELSE "Autres pays" END' />
+      </column>
+      <column-instance column='[Calc_groupe]' derivation='None' name='[none:Calc_groupe:nk]' pivot='key' type='nominal' />
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <style>
+      <style-rule element='mark'>
+        <encoding attr='color' field='[none:Calc_groupe:nk]' type='palette'>
+          <map to='#C2410C'>
+            <bucket>&quot;Maroc&quot;</bucket>
+          </map>
+          <map to='#0E7490'>
+            <bucket>&quot;Égypte&quot;</bucket>
+          </map>
+          <map to='#D6D3CD'>
+            <bucket>&quot;Autres pays&quot;</bucket>
+          </map>
+        </encoding>
+      </style-rule>
+      </style>
+      <object-graph>
+        <objects>
+          <object caption='v_carte' id='v_carte_CARTEOBJ'>
+            <properties context=''>
+              <relation connection='sqlserver.lp_carte' name='v_carte' table='[dw].[v_carte]' type='table' />
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+    <datasource caption="v_loterie" inline='true' name='federated.lp_lot' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='localhost' name='sqlserver.lp_lot'>
+            <connection application-intent='false' authentication='sspi' class='sqlserver' dbname='dw_pluie' multi-subnet-failover='false' odbc-native-protocol='yes' one-time-sql='' server='localhost' />
+          </named-connection>
+        </named-connections>
+        <relation connection='sqlserver.lp_lot' name='v_loterie' table='[dw].[v_loterie]' type='table' />
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>pays</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[pays]</local-name>
+            <parent-name>[v_loterie]</parent-name>
+            <remote-alias>pays</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_loterie_LOTOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>region</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[region]</local-name>
+            <parent-name>[v_loterie]</parent-name>
+            <remote-alias>region</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_loterie_LOTOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>volatilite_pct</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[volatilite_pct]</local-name>
+            <parent-name>[v_loterie]</parent-name>
+            <remote-alias>volatilite_pct</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_loterie_LOTOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>variabilite_pct</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[variabilite_pct]</local-name>
+            <parent-name>[v_loterie]</parent-name>
+            <remote-alias>variabilite_pct</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_loterie_LOTOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>pluie_moy_mm</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[pluie_moy_mm]</local-name>
+            <parent-name>[v_loterie]</parent-name>
+            <remote-alias>pluie_moy_mm</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_loterie_LOTOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>part_irriguee_pct</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[part_irriguee_pct]</local-name>
+            <parent-name>[v_loterie]</parent-name>
+            <remote-alias>part_irriguee_pct</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_loterie_LOTOBJ]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption="Pays" datatype='string' name='[pays]' role='dimension' type='nominal' />
+      <column caption="Région" datatype='string' name='[region]' role='dimension' type='nominal' />
+      <column caption="Volatilité de la production de blé (%)" datatype='real' default-format="n#,##0.0" name='[volatilite_pct]' role='measure' type='quantitative' />
+      <column caption="Variabilité de la pluie (%)" datatype='real' default-format="n#,##0.0" name='[variabilite_pct]' role='measure' type='quantitative' />
+      <column caption="Pluie moyenne (mm/an)" datatype='integer' default-format="n#,##0" name='[pluie_moy_mm]' role='measure' type='quantitative' />
+      <column caption="Part irriguée (%)" datatype='real' default-format="n#,##0.0" name='[part_irriguee_pct]' role='measure' type='quantitative' />
+      <column caption="Groupe" datatype='string' name='[Calc_groupe]' role='dimension' type='nominal'>
+        <calculation class='tableau' formula='IF [pays]="Maroc" THEN "Maroc" ELSEIF [pays]="Égypte" THEN "Égypte" ELSE "Autres pays" END' />
+      </column>
+      <column-instance column='[Calc_groupe]' derivation='None' name='[none:Calc_groupe:nk]' pivot='key' type='nominal' />
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <style>
+      <style-rule element='mark'>
+        <encoding attr='color' field='[none:Calc_groupe:nk]' type='palette'>
+          <map to='#C2410C'>
+            <bucket>&quot;Maroc&quot;</bucket>
+          </map>
+          <map to='#0E7490'>
+            <bucket>&quot;Égypte&quot;</bucket>
+          </map>
+          <map to='#9CA3AF'>
+            <bucket>&quot;Autres pays&quot;</bucket>
+          </map>
+        </encoding>
+      </style-rule>
+      </style>
+      <object-graph>
+        <objects>
+          <object caption='v_loterie' id='v_loterie_LOTOBJ'>
+            <properties context=''>
+              <relation connection='sqlserver.lp_lot' name='v_loterie' table='[dw].[v_loterie]' type='table' />
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+    <datasource caption="v_tab_controle" inline='true' name='federated.lp_ctrl' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='localhost' name='sqlserver.lp_ctrl'>
+            <connection application-intent='false' authentication='sspi' class='sqlserver' dbname='dw_pluie' multi-subnet-failover='false' odbc-native-protocol='yes' one-time-sql='' server='localhost' />
+          </named-connection>
+        </named-connections>
+        <relation connection='sqlserver.lp_ctrl' name='v_tab_controle' table='[dw].[v_tab_controle]' type='table' />
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>culture</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[culture]</local-name>
+            <parent-name>[v_tab_controle]</parent-name>
+            <remote-alias>culture</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_tab_controle_CTRLOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>annee</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[annee]</local-name>
+            <parent-name>[v_tab_controle]</parent-name>
+            <remote-alias>annee</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_tab_controle_CTRLOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>campagne</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[campagne]</local-name>
+            <parent-name>[v_tab_controle]</parent-name>
+            <remote-alias>campagne</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_tab_controle_CTRLOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>production_fao_t</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[production_fao_t]</local-name>
+            <parent-name>[v_tab_controle]</parent-name>
+            <remote-alias>production_fao_t</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_tab_controle_CTRLOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>production_ministere_t</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[production_ministere_t]</local-name>
+            <parent-name>[v_tab_controle]</parent-name>
+            <remote-alias>production_ministere_t</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_tab_controle_CTRLOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>ecart_pct</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[ecart_pct]</local-name>
+            <parent-name>[v_tab_controle]</parent-name>
+            <remote-alias>ecart_pct</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_tab_controle_CTRLOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>statut</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[statut]</local-name>
+            <parent-name>[v_tab_controle]</parent-name>
+            <remote-alias>statut</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_tab_controle_CTRLOBJ]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption="Culture" datatype='string' name='[culture]' role='dimension' type='nominal' />
+      <column caption="Année" datatype='integer' name='[annee]' role='dimension' type='ordinal' />
+      <column caption="Campagne" datatype='string' name='[campagne]' role='dimension' type='nominal' />
+      <column caption="Production FAO (t)" datatype='real' default-format="n#,##0" name='[production_fao_t]' role='measure' type='quantitative' />
+      <column caption="Production ministère (t)" datatype='real' default-format="n#,##0" name='[production_ministere_t]' role='measure' type='quantitative' />
+      <column caption="Écart (%)" datatype='real' default-format="n#,##0.0" name='[ecart_pct]' role='measure' type='quantitative' />
+      <column caption="Statut" datatype='string' name='[statut]' role='dimension' type='nominal' />
+      <column-instance column='[statut]' derivation='None' name='[none:statut:nk]' pivot='key' type='nominal' />
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <style>
+      <style-rule element='mark'>
+        <encoding attr='color' field='[none:statut:nk]' type='palette'>
+          <map to='#E7E2D8'>
+            <bucket>&quot;Conforme&quot;</bucket>
+          </map>
+          <map to='#C2410C'>
+            <bucket>&quot;Alerte &gt; 10 %&quot;</bucket>
+          </map>
+        </encoding>
+      </style-rule>
+      </style>
+      <object-graph>
+        <objects>
+          <object caption='v_tab_controle' id='v_tab_controle_CTRLOBJ'>
+            <properties context=''>
+              <relation connection='sqlserver.lp_ctrl' name='v_tab_controle' table='[dw].[v_tab_controle]' type='table' />
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+    <datasource caption="v_tab_qualite" inline='true' name='federated.lp_qual' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='localhost' name='sqlserver.lp_qual'>
+            <connection application-intent='false' authentication='sspi' class='sqlserver' dbname='dw_pluie' multi-subnet-failover='false' odbc-native-protocol='yes' one-time-sql='' server='localhost' />
+          </named-connection>
+        </named-connections>
+        <relation connection='sqlserver.lp_qual' name='v_tab_qualite' table='[dw].[v_tab_qualite]' type='table' />
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>flag</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[flag]</local-name>
+            <parent-name>[v_tab_qualite]</parent-name>
+            <remote-alias>flag</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_tab_qualite_QUALOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>libelle</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[libelle]</local-name>
+            <parent-name>[v_tab_qualite]</parent-name>
+            <remote-alias>libelle</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_tab_qualite_QUALOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>nb_lignes</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[nb_lignes]</local-name>
+            <parent-name>[v_tab_qualite]</parent-name>
+            <remote-alias>nb_lignes</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_tab_qualite_QUALOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>part_pct</remote-name>
+            <remote-type>131</remote-type>
+            <local-name>[part_pct]</local-name>
+            <parent-name>[v_tab_qualite]</parent-name>
+            <remote-alias>part_pct</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_tab_qualite_QUALOBJ]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption="Code" datatype='string' name='[flag]' role='dimension' type='nominal' />
+      <column caption="Code qualité FAO" datatype='string' name='[libelle]' role='dimension' type='nominal' />
+      <column caption="Lignes" datatype='integer' default-format="n#,##0" name='[nb_lignes]' role='measure' type='quantitative' />
+      <column caption="Part des lignes (%)" datatype='real' default-format="n#,##0.0" name='[part_pct]' role='measure' type='quantitative' />
+
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+
+      <object-graph>
+        <objects>
+          <object caption='v_tab_qualite' id='v_tab_qualite_QUALOBJ'>
+            <properties context=''>
+              <relation connection='sqlserver.lp_qual' name='v_tab_qualite' table='[dw].[v_tab_qualite]' type='table' />
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+    <datasource caption="v_tab_etl" inline='true' name='federated.lp_etl' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='localhost' name='sqlserver.lp_etl'>
+            <connection application-intent='false' authentication='sspi' class='sqlserver' dbname='dw_pluie' multi-subnet-failover='false' odbc-native-protocol='yes' one-time-sql='' server='localhost' />
+          </named-connection>
+        </named-connections>
+        <relation connection='sqlserver.lp_etl' name='v_tab_etl' table='[dw].[v_tab_etl]' type='table' />
+        <metadata-records>
+          <metadata-record class='column'>
+            <remote-name>package_name</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[package_name]</local-name>
+            <parent-name>[v_tab_etl]</parent-name>
+            <remote-alias>package_name</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_tab_etl_ETLOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>duree_s</remote-name>
+            <remote-type>3</remote-type>
+            <local-name>[duree_s]</local-name>
+            <parent-name>[v_tab_etl]</parent-name>
+            <remote-alias>duree_s</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_tab_etl_ETLOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>lignes_lues</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[lignes_lues]</local-name>
+            <parent-name>[v_tab_etl]</parent-name>
+            <remote-alias>lignes_lues</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_tab_etl_ETLOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>lignes_ecrites</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[lignes_ecrites]</local-name>
+            <parent-name>[v_tab_etl]</parent-name>
+            <remote-alias>lignes_ecrites</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_tab_etl_ETLOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>lignes_rejetees</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[lignes_rejetees]</local-name>
+            <parent-name>[v_tab_etl]</parent-name>
+            <remote-alias>lignes_rejetees</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_tab_etl_ETLOBJ]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>statut</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[statut]</local-name>
+            <parent-name>[v_tab_etl]</parent-name>
+            <remote-alias>statut</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[v_tab_etl_ETLOBJ]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption="Package SSIS" datatype='string' name='[package_name]' role='dimension' type='nominal' />
+      <column caption="Durée (s)" datatype='integer' default-format="n#,##0" name='[duree_s]' role='measure' type='quantitative' />
+      <column caption="Lues" datatype='integer' default-format="n#,##0" name='[lignes_lues]' role='measure' type='quantitative' />
+      <column caption="Écrites" datatype='integer' default-format="n#,##0" name='[lignes_ecrites]' role='measure' type='quantitative' />
+      <column caption="Rejetées" datatype='integer' default-format="n#,##0" name='[lignes_rejetees]' role='measure' type='quantitative' />
+      <column caption="Statut" datatype='string' name='[statut]' role='dimension' type='nominal' />
+
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+
+      <object-graph>
+        <objects>
+          <object caption='v_tab_etl' id='v_tab_etl_ETLOBJ'>
+            <properties context=''>
+              <relation connection='sqlserver.lp_etl' name='v_tab_etl' table='[dw].[v_tab_etl]' type='table' />
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='D1 · Barres'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='fait_production (dw.fait_production)+ (dw_pluie)' name='federated.1guijda0kpjcnn10q7ix201rtru6' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1guijda0kpjcnn10q7ix201rtru6'>
+            <column caption='Campagne' datatype='string' name='[campagne]' role='dimension' type='nominal' />
+            <column caption='Classe' datatype='string' name='[classe]' role='dimension' type='nominal' />
+            <column caption='Nom Fr (Dim Culture)' datatype='string' name='[nom_fr (dim_culture)]' role='dimension' type='nominal' />
+            <column caption='Nom Fr' datatype='string' name='[nom_fr]' role='dimension' type='nominal' />
+            <column-instance column='[campagne]' derivation='None' name='[none:campagne:nk]' pivot='key' type='nominal' />
+            <column-instance column='[classe]' derivation='None' name='[none:classe:nk]' pivot='key' type='nominal' />
+            <column-instance column='[nom_fr (dim_culture)]' derivation='None' name='[none:nom_fr (dim_culture):nk]' pivot='key' type='nominal' />
+            <column-instance column='[nom_fr]' derivation='None' name='[none:nom_fr:nk]' pivot='key' type='nominal' />
+            <column caption='Production de blé (t)' datatype='real' default-format='n#,##0' name='[production_t]' role='measure' type='quantitative' />
+            <column-instance column='[production_t]' derivation='Sum' name='[sum:production_t:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.1guijda0kpjcnn10q7ix201rtru6].[none:nom_fr (dim_culture):nk]'>
+            <groupfilter function='member' level='[none:nom_fr (dim_culture):nk]' member='&quot;Blé&quot;' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.1guijda0kpjcnn10q7ix201rtru6].[none:nom_fr:nk]'>
+            <groupfilter function='member' level='[none:nom_fr:nk]' member='&quot;Maroc&quot;' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.1guijda0kpjcnn10q7ix201rtru6].[none:nom_fr (dim_culture):nk]</column>
+            <column>[federated.1guijda0kpjcnn10q7ix201rtru6].[none:nom_fr:nk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='worksheet'>
+            <format attr='font-family' value='Tableau Book' />
+            <format attr='color' value='#1F2937' />
+            <format attr='display-field-labels' scope='cols' value='false' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='background-color' value='#FFFFFF' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='line-visibility' value='off' />
+          </style-rule>
+          <style-rule element='zeroline'>
+            <format attr='line-visibility' value='off' />
+          </style-rule>
+          <style-rule element='axis'>
+            <format attr='font-size' value='10' />
+            <format attr='color' value='#6B7280' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='font-size' value='10' />
+            <format attr='color' value='#6B7280' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='font-size' value='10' />
+          </style-rule>
+
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.1guijda0kpjcnn10q7ix201rtru6].[none:classe:nk]' />
+            </encodings>
+          </pane>
+        </panes>
+        <rows>[federated.1guijda0kpjcnn10q7ix201rtru6].[sum:production_t:qk]</rows>
+        <cols>[federated.1guijda0kpjcnn10q7ix201rtru6].[none:campagne:nk]</cols>
+      </table>
+      <simple-id uuid='{2D23EC50-65D0-4D24-B523-9E4E19A55EBD}' />
+    </worksheet>
+    <worksheet name='Contrôle 2016'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='fait_production (dw.fait_production)+ (dw_pluie)' name='federated.1guijda0kpjcnn10q7ix201rtru6' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1guijda0kpjcnn10q7ix201rtru6'>
+            <column caption='Annee' datatype='integer' name='[annee]' role='measure' type='quantitative' />
+            <column caption='Nom Fr (Dim Culture)' datatype='string' name='[nom_fr (dim_culture)]' role='dimension' type='nominal' />
+            <column caption='Nom Fr' datatype='string' name='[nom_fr]' role='dimension' type='nominal' />
+            <column-instance column='[annee]' derivation='None' name='[none:annee:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[nom_fr (dim_culture)]' derivation='None' name='[none:nom_fr (dim_culture):nk]' pivot='key' type='nominal' />
+            <column-instance column='[nom_fr]' derivation='None' name='[none:nom_fr:nk]' pivot='key' type='nominal' />
+            <column caption='Production de blé (t)' datatype='real' default-format='n#,##0' name='[production_t]' role='measure' type='quantitative' />
+            <column-instance column='[production_t]' derivation='Sum' name='[sum:production_t:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <filter class='quantitative' column='[federated.1guijda0kpjcnn10q7ix201rtru6].[none:annee:qk]' included-values='in-range'>
+            <min>2016</min>
+            <max>2016</max>
+          </filter>
+          <filter class='categorical' column='[federated.1guijda0kpjcnn10q7ix201rtru6].[none:nom_fr (dim_culture):nk]'>
+            <groupfilter function='member' level='[none:nom_fr (dim_culture):nk]' member='&quot;Blé&quot;' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <slices>
+            <column>[federated.1guijda0kpjcnn10q7ix201rtru6].[none:nom_fr (dim_culture):nk]</column>
+            <column>[federated.1guijda0kpjcnn10q7ix201rtru6].[none:annee:qk]</column>
+          </slices>
+          <aggregation value='true' />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <text column='[federated.1guijda0kpjcnn10q7ix201rtru6].[sum:production_t:qk]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.1guijda0kpjcnn10q7ix201rtru6].[none:nom_fr:nk]</rows>
+        <cols />
+      </table>
+      <simple-id uuid='{F77492B6-372A-4236-A6CC-4B6A92489A06}' />
+    </worksheet>
+    <worksheet name="D1 · Chiffre clé">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="v_tab_choc" name='federated.lp_choc' />
+          </datasources>
+          <datasource-dependencies datasource='federated.lp_choc'>
+            <column caption="Chute" datatype='string' name='[chute_txt]' role='dimension' type='nominal' />
+            <column caption="Avant" datatype='string' name='[avant_txt]' role='dimension' type='nominal' />
+            <column caption="Après" datatype='string' name='[apres_txt]' role='dimension' type='nominal' />
+            <column-instance column='[chute_txt]' derivation='None' name='[none:chute_txt:nk]' pivot='key' type='nominal' />
+            <column-instance column='[avant_txt]' derivation='None' name='[none:avant_txt:nk]' pivot='key' type='nominal' />
+            <column-instance column='[apres_txt]' derivation='None' name='[none:apres_txt:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+
+
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='worksheet'>
+            <format attr='font-family' value='Tableau Book' />
+            <format attr='color' value='#1F2937' />
+            <format attr='display-field-labels' scope='cols' value='false' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='background-color' value='#FFFFFF' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='line-visibility' value='off' />
+          </style-rule>
+          <style-rule element='zeroline'>
+            <format attr='line-visibility' value='off' />
+          </style-rule>
+          <style-rule element='axis'>
+            <format attr='font-size' value='10' />
+            <format attr='color' value='#6B7280' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='font-size' value='10' />
+            <format attr='color' value='#6B7280' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='font-size' value='10' />
+          </style-rule>
+
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+              <text column='[federated.lp_choc].[none:chute_txt:nk]' />
+              <text column='[federated.lp_choc].[none:avant_txt:nk]' />
+              <text column='[federated.lp_choc].[none:apres_txt:nk]' />
+            </encodings>
+              <customized-label>
+                <formatted-text>
+                  <run fontcolor='#6B7280' fontname='Tableau Semibold' fontsize='8' bold='true'>BLÉ · MAROC · RÉCOLTE 2016&#10;</run>
+                  <run fontcolor='#C2410C' fontname='Tableau Semibold' fontsize='62' bold='true'>&lt;[federated.lp_choc].[none:chute_txt:nk]&gt;</run>
+                  <run fontcolor='#1F2937' fontname='Tableau Book' fontsize='13'>&#10;en une seule campagne&#10;&#10;</run>
+                  <run fontcolor='#1F2937' fontname='Tableau Semibold' fontsize='19' bold='true'>&lt;[federated.lp_choc].[none:avant_txt:nk]&gt;</run>
+                  <run fontcolor='#6B7280' fontname='Tableau Book' fontsize='9'>  2014/15 · normale&#10;</run>
+                  <run fontcolor='#C2410C' fontname='Tableau Semibold' fontsize='19' bold='true'>&lt;[federated.lp_choc].[none:apres_txt:nk]&gt;</run>
+                  <run fontcolor='#6B7280' fontname='Tableau Book' fontsize='9'>  2015/16 · sèche&#10;&#10;</run>
+                  <run fontcolor='#6B7280' fontname='Tableau Book' fontsize='9'>Les deux tiers de la récolte perdus&#10;en un an. Pluie de la campagne :&#10;33 % sous la moyenne du pays.</run>
+                </formatted-text>
+              </customized-label>
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='text-align' value='left' />
+                <format attr='vertical-align' value='top' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows></rows>
+        <cols></cols>
+      </table>
+      <simple-id uuid='{42871212-6C7E-496F-9B6E-0B5B560B2339}' />
+    </worksheet>
+    <worksheet name="D2 · Classement">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="v_carte" name='federated.lp_carte' />
+          </datasources>
+          <datasource-dependencies datasource='federated.lp_carte'>
+            <column caption="Pays" datatype='string' name='[pays]' role='dimension' type='nominal' />
+            <column caption="Volatilité du blé (%)" datatype='real' name='[volatilite_ble_pct]' role='measure' type='quantitative' />
+            <column caption="Groupe" datatype='string' name='[Calc_groupe]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [pays]="Maroc" THEN "Maroc" ELSEIF [pays]="Égypte" THEN "Égypte" ELSE "Autres pays" END' />
+            </column>
+            <column-instance column='[pays]' derivation='None' name='[none:pays:nk]' pivot='key' type='nominal' />
+            <column-instance column='[volatilite_ble_pct]' derivation='Sum' name='[sum:volatilite_ble_pct:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calc_groupe]' derivation='None' name='[none:Calc_groupe:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+
+
+          <sort class='computed' column='[federated.lp_carte].[none:pays:nk]' direction='DESC' using='[federated.lp_carte].[sum:volatilite_ble_pct:qk]' />
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='worksheet'>
+            <format attr='font-family' value='Tableau Book' />
+            <format attr='color' value='#1F2937' />
+            <format attr='display-field-labels' scope='cols' value='false' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='background-color' value='#FFFFFF' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='line-visibility' value='off' />
+          </style-rule>
+          <style-rule element='zeroline'>
+            <format attr='line-visibility' value='off' />
+          </style-rule>
+          <style-rule element='axis'>
+            <format attr='font-size' value='10' />
+            <format attr='color' value='#6B7280' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='font-size' value='10' />
+            <format attr='color' value='#6B7280' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='font-size' value='10' />
+          </style-rule>
+
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.lp_carte].[none:Calc_groupe:nk]' />
+              <text column='[federated.lp_carte].[sum:volatilite_ble_pct:qk]' />
+            </encodings>
+
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='false' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.lp_carte].[none:pays:nk]</rows>
+        <cols>[federated.lp_carte].[sum:volatilite_ble_pct:qk]</cols>
+      </table>
+      <simple-id uuid='{B13926D5-C9C9-40C5-A3E5-FA58C3205AFA}' />
+    </worksheet>
+    <worksheet name="D3 · Le pourquoi">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="v_loterie" name='federated.lp_lot' />
+          </datasources>
+          <datasource-dependencies datasource='federated.lp_lot'>
+            <column caption="Pays" datatype='string' name='[pays]' role='dimension' type='nominal' />
+            <column caption="Variabilité de la pluie (%)" datatype='real' name='[variabilite_pct]' role='measure' type='quantitative' />
+            <column caption="Volatilité de la production de blé (%)" datatype='real' name='[volatilite_pct]' role='measure' type='quantitative' />
+            <column caption="Part irriguée (%)" datatype='real' name='[part_irriguee_pct]' role='measure' type='quantitative' />
+            <column caption="Groupe" datatype='string' name='[Calc_groupe]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula='IF [pays]="Maroc" THEN "Maroc" ELSEIF [pays]="Égypte" THEN "Égypte" ELSE "Autres pays" END' />
+            </column>
+            <column-instance column='[pays]' derivation='None' name='[none:pays:nk]' pivot='key' type='nominal' />
+            <column-instance column='[variabilite_pct]' derivation='Sum' name='[sum:variabilite_pct:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[volatilite_pct]' derivation='Sum' name='[sum:volatilite_pct:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[part_irriguee_pct]' derivation='Sum' name='[sum:part_irriguee_pct:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calc_groupe]' derivation='None' name='[none:Calc_groupe:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+
+
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='worksheet'>
+            <format attr='font-family' value='Tableau Book' />
+            <format attr='color' value='#1F2937' />
+            <format attr='display-field-labels' scope='cols' value='false' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='background-color' value='#FFFFFF' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='line-visibility' value='off' />
+          </style-rule>
+          <style-rule element='zeroline'>
+            <format attr='line-visibility' value='off' />
+          </style-rule>
+          <style-rule element='axis'>
+            <format attr='font-size' value='10' />
+            <format attr='color' value='#6B7280' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='font-size' value='10' />
+            <format attr='color' value='#6B7280' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='font-size' value='10' />
+          </style-rule>
+
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Circle' />
+            <encodings>
+              <color column='[federated.lp_lot].[none:Calc_groupe:nk]' />
+              <size column='[federated.lp_lot].[sum:part_irriguee_pct:qk]' />
+              <text column='[federated.lp_lot].[none:pays:nk]' />
+              <lod column='[federated.lp_lot].[none:pays:nk]' />
+            </encodings>
+            <trendline enable-confidence-bands='false' enable-instant-analytics='true' enabled='true' exclude-color='true' exclude-intercept='false' fit='linear' />
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='false' />
+                <format attr='size' value='2.2' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.lp_lot].[sum:volatilite_pct:qk]</rows>
+        <cols>[federated.lp_lot].[sum:variabilite_pct:qk]</cols>
+      </table>
+      <simple-id uuid='{3EC2DEAC-2D15-413A-ADFA-2408E7A26612}' />
+    </worksheet>
+    <worksheet name="D4 · Production et prix">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="v_tab_production" name='federated.lp_prod' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='federated.lp_prod'>
+            <column caption="Année" datatype='integer' name='[annee]' role='dimension' type='ordinal' />
+            <column caption="Production (t)" datatype='real' name='[production_t]' role='measure' type='quantitative' />
+            <column caption="Prix producteur (USD/t)" datatype='real' name='[prix_usd_t]' role='measure' type='quantitative' />
+            <column caption="Filtre culture" datatype='boolean' name='[Calc_fculture]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula="[culture] = [Parameters].[Param_culture]" />
+            </column>
+            <column caption="Filtre pays" datatype='boolean' name='[Calc_fpays]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula="[pays] = [Parameters].[Param_pays]" />
+            </column>
+            <column-instance column='[annee]' derivation='None' name='[none:annee:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[production_t]' derivation='Sum' name='[sum:production_t:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[prix_usd_t]' derivation='Avg' name='[avg:prix_usd_t:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calc_fculture]' derivation='None' name='[none:Calc_fculture:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calc_fpays]' derivation='None' name='[none:Calc_fpays:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Culture' datatype='string' name='[Param_culture]' param-domain-type='list' role='measure' type='nominal' value='&quot;Blé&quot;'>
+              <calculation class='tableau' formula='&quot;Blé&quot;' />
+            </column>
+            <column caption='Pays' datatype='string' name='[Param_pays]' param-domain-type='list' role='measure' type='nominal' value='&quot;Maroc&quot;'>
+              <calculation class='tableau' formula='&quot;Maroc&quot;' />
+            </column>
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.lp_prod].[none:Calc_fculture:nk]'>
+            <groupfilter function='member' level='[none:Calc_fculture:nk]' member='true' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <filter class='categorical' column='[federated.lp_prod].[none:Calc_fpays:nk]'>
+            <groupfilter function='member' level='[none:Calc_fpays:nk]' member='true' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='worksheet'>
+            <format attr='font-family' value='Tableau Book' />
+            <format attr='color' value='#1F2937' />
+            <format attr='display-field-labels' scope='cols' value='false' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='background-color' value='#FFFFFF' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='line-visibility' value='off' />
+          </style-rule>
+          <style-rule element='zeroline'>
+            <format attr='line-visibility' value='off' />
+          </style-rule>
+          <style-rule element='axis'>
+            <format attr='font-size' value='10' />
+            <format attr='color' value='#6B7280' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='font-size' value='10' />
+            <format attr='color' value='#6B7280' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='font-size' value='10' />
+          </style-rule>
+          <style-rule element='axis'>
+            <encoding attr='space' class='0' field='[federated.lp_prod].[avg:prix_usd_t:qk]' field-type='quantitative' fold='true' scope='rows' type='space' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Automatic' />
+            <encodings>
+              <color column='[federated.lp_prod].[:Measure Names]' />
+            </encodings>
+          </pane>
+          <pane id='1' selection-relaxation-option='selection-relaxation-allow' y-axis-name='[federated.lp_prod].[sum:production_t:qk]'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.lp_prod].[:Measure Names]' />
+            </encodings>
+          </pane>
+          <pane id='2' selection-relaxation-option='selection-relaxation-allow' y-axis-name='[federated.lp_prod].[avg:prix_usd_t:qk]'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Line' />
+            <encodings>
+              <color column='[federated.lp_prod].[:Measure Names]' />
+            </encodings>
+            <style>
+              <style-rule element='mark'>
+                <format attr='size' value='1.6' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.lp_prod].[sum:production_t:qk] + [federated.lp_prod].[avg:prix_usd_t:qk])</rows>
+        <cols>[federated.lp_prod].[none:annee:ok]</cols>
+      </table>
+      <simple-id uuid='{9CAFC35A-1800-4206-8299-68F46E894303}' />
+    </worksheet>
+    <worksheet name="D4 · Carte de chaleur">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="v_tab_production" name='federated.lp_prod' />
+            <datasource name='Parameters' />
+          </datasources>
+          <datasource-dependencies datasource='federated.lp_prod'>
+            <column caption="Pays" datatype='string' name='[pays]' role='dimension' type='nominal' />
+            <column caption="Année" datatype='integer' name='[annee]' role='dimension' type='ordinal' />
+            <column caption="Rendement (kg/ha)" datatype='real' name='[rendement_kg_ha]' role='measure' type='quantitative' />
+            <column caption="Filtre culture" datatype='boolean' name='[Calc_fculture]' role='dimension' type='nominal'>
+              <calculation class='tableau' formula="[culture] = [Parameters].[Param_culture]" />
+            </column>
+            <column-instance column='[pays]' derivation='None' name='[none:pays:nk]' pivot='key' type='nominal' />
+            <column-instance column='[annee]' derivation='None' name='[none:annee:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[rendement_kg_ha]' derivation='Avg' name='[avg:rendement_kg_ha:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Calc_fculture]' derivation='None' name='[none:Calc_fculture:nk]' pivot='key' type='nominal' />
+          </datasource-dependencies>
+          <datasource-dependencies datasource='Parameters'>
+            <column caption='Culture' datatype='string' name='[Param_culture]' param-domain-type='list' role='measure' type='nominal' value='&quot;Blé&quot;'>
+              <calculation class='tableau' formula='&quot;Blé&quot;' />
+            </column>
+            <column caption='Pays' datatype='string' name='[Param_pays]' param-domain-type='list' role='measure' type='nominal' value='&quot;Maroc&quot;'>
+              <calculation class='tableau' formula='&quot;Maroc&quot;' />
+            </column>
+          </datasource-dependencies>
+          <filter class='categorical' column='[federated.lp_prod].[none:Calc_fculture:nk]'>
+            <groupfilter function='member' level='[none:Calc_fculture:nk]' member='true' user:ui-domain='database' user:ui-enumeration='inclusive' user:ui-marker='enumerate' />
+          </filter>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='worksheet'>
+            <format attr='font-family' value='Tableau Book' />
+            <format attr='color' value='#1F2937' />
+            <format attr='display-field-labels' scope='cols' value='false' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='background-color' value='#FFFFFF' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='line-visibility' value='off' />
+          </style-rule>
+          <style-rule element='zeroline'>
+            <format attr='line-visibility' value='off' />
+          </style-rule>
+          <style-rule element='axis'>
+            <format attr='font-size' value='10' />
+            <format attr='color' value='#6B7280' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='font-size' value='10' />
+            <format attr='color' value='#6B7280' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='font-size' value='10' />
+          </style-rule>
+          <style-rule element='mark'>
+            <encoding attr='color' field='[federated.lp_prod].[avg:rendement_kg_ha:qk]' type='custom-interpolated'>
+              <color-palette custom='true' name='' type='ordered-sequential'>
+                <color>#F3EFE7</color>
+                <color>#0E7490</color>
+              </color-palette>
+            </encoding>
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Square' />
+            <encodings>
+              <color column='[federated.lp_prod].[avg:rendement_kg_ha:qk]' />
+            </encodings>
+
+            <style>
+              <style-rule element='mark'>
+
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.lp_prod].[none:pays:nk]</rows>
+        <cols>[federated.lp_prod].[none:annee:ok]</cols>
+      </table>
+      <simple-id uuid='{D8178029-26FB-4122-9068-B864A2CFB93D}' />
+    </worksheet>
+    <worksheet name="D5 · Contrôle croisé">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="v_tab_controle" name='federated.lp_ctrl' />
+          </datasources>
+          <datasource-dependencies datasource='federated.lp_ctrl'>
+            <column caption="Culture" datatype='string' name='[culture]' role='dimension' type='nominal' />
+            <column caption="Année" datatype='integer' name='[annee]' role='dimension' type='ordinal' />
+            <column caption="Statut" datatype='string' name='[statut]' role='dimension' type='nominal' />
+            <column caption="Écart (%)" datatype='real' name='[ecart_pct]' role='measure' type='quantitative' />
+            <column-instance column='[culture]' derivation='None' name='[none:culture:nk]' pivot='key' type='nominal' />
+            <column-instance column='[annee]' derivation='None' name='[none:annee:ok]' pivot='key' type='ordinal' />
+            <column-instance column='[statut]' derivation='None' name='[none:statut:nk]' pivot='key' type='nominal' />
+            <column-instance column='[ecart_pct]' derivation='Sum' name='[sum:ecart_pct:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+
+
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='worksheet'>
+            <format attr='font-family' value='Tableau Book' />
+            <format attr='color' value='#1F2937' />
+            <format attr='display-field-labels' scope='cols' value='false' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='background-color' value='#FFFFFF' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='line-visibility' value='off' />
+          </style-rule>
+          <style-rule element='zeroline'>
+            <format attr='line-visibility' value='off' />
+          </style-rule>
+          <style-rule element='axis'>
+            <format attr='font-size' value='10' />
+            <format attr='color' value='#6B7280' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='font-size' value='10' />
+            <format attr='color' value='#6B7280' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='font-size' value='10' />
+          </style-rule>
+
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Square' />
+            <encodings>
+              <color column='[federated.lp_ctrl].[none:statut:nk]' />
+              <text column='[federated.lp_ctrl].[sum:ecart_pct:qk]' />
+            </encodings>
+
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='size' value='2.3' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.lp_ctrl].[none:culture:nk]</rows>
+        <cols>[federated.lp_ctrl].[none:annee:ok]</cols>
+      </table>
+      <simple-id uuid='{D6030BE7-6C33-44E7-A185-3CF841C669EF}' />
+    </worksheet>
+    <worksheet name="D5 · Codes qualité">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="v_tab_qualite" name='federated.lp_qual' />
+          </datasources>
+          <datasource-dependencies datasource='federated.lp_qual'>
+            <column caption="Code qualité FAO" datatype='string' name='[libelle]' role='dimension' type='nominal' />
+            <column caption="Part des lignes (%)" datatype='real' name='[part_pct]' role='measure' type='quantitative' />
+            <column-instance column='[libelle]' derivation='None' name='[none:libelle:nk]' pivot='key' type='nominal' />
+            <column-instance column='[part_pct]' derivation='Sum' name='[sum:part_pct:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+
+
+          <sort class='computed' column='[federated.lp_qual].[none:libelle:nk]' direction='DESC' using='[federated.lp_qual].[sum:part_pct:qk]' />
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='worksheet'>
+            <format attr='font-family' value='Tableau Book' />
+            <format attr='color' value='#1F2937' />
+            <format attr='display-field-labels' scope='cols' value='false' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='background-color' value='#FFFFFF' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='line-visibility' value='off' />
+          </style-rule>
+          <style-rule element='zeroline'>
+            <format attr='line-visibility' value='off' />
+          </style-rule>
+          <style-rule element='axis'>
+            <format attr='font-size' value='10' />
+            <format attr='color' value='#6B7280' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='font-size' value='10' />
+            <format attr='color' value='#6B7280' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='font-size' value='10' />
+          </style-rule>
+
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <text column='[federated.lp_qual].[sum:part_pct:qk]' />
+            </encodings>
+
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-color' value='#0E7490' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.lp_qual].[none:libelle:nk]</rows>
+        <cols>[federated.lp_qual].[sum:part_pct:qk]</cols>
+      </table>
+      <simple-id uuid='{5B5A692C-7607-401B-A359-476FDA9349D0}' />
+    </worksheet>
+    <worksheet name="D5 · Dernière exécution">
+      <table>
+        <view>
+          <datasources>
+            <datasource caption="v_tab_etl" name='federated.lp_etl' />
+          </datasources>
+          <datasource-dependencies datasource='federated.lp_etl'>
+            <column caption="Package SSIS" datatype='string' name='[package_name]' role='dimension' type='nominal' />
+            <column caption="Statut" datatype='string' name='[statut]' role='dimension' type='nominal' />
+            <column caption="Lues" datatype='integer' name='[lignes_lues]' role='measure' type='quantitative' />
+            <column caption="Écrites" datatype='integer' name='[lignes_ecrites]' role='measure' type='quantitative' />
+            <column caption="Rejetées" datatype='integer' name='[lignes_rejetees]' role='measure' type='quantitative' />
+            <column caption="Durée (s)" datatype='integer' name='[duree_s]' role='measure' type='quantitative' />
+            <column-instance column='[package_name]' derivation='None' name='[none:package_name:nk]' pivot='key' type='nominal' />
+            <column-instance column='[statut]' derivation='None' name='[none:statut:nk]' pivot='key' type='nominal' />
+            <column-instance column='[lignes_lues]' derivation='Sum' name='[sum:lignes_lues:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[lignes_ecrites]' derivation='Sum' name='[sum:lignes_ecrites:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[lignes_rejetees]' derivation='Sum' name='[sum:lignes_rejetees:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[duree_s]' derivation='Sum' name='[sum:duree_s:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+
+          <filter class='categorical' column='[federated.lp_etl].[:Measure Names]'>
+            <groupfilter function='union' user:op='manual'>
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.lp_etl].[sum:lignes_lues:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.lp_etl].[sum:lignes_ecrites:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.lp_etl].[sum:lignes_rejetees:qk]&quot;' />
+              <groupfilter function='member' level='[:Measure Names]' member='&quot;[federated.lp_etl].[sum:duree_s:qk]&quot;' />
+            </groupfilter>
+          </filter>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='worksheet'>
+            <format attr='font-family' value='Tableau Book' />
+            <format attr='color' value='#1F2937' />
+            <format attr='display-field-labels' scope='cols' value='false' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='background-color' value='#FFFFFF' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='line-visibility' value='off' />
+          </style-rule>
+          <style-rule element='zeroline'>
+            <format attr='line-visibility' value='off' />
+          </style-rule>
+          <style-rule element='axis'>
+            <format attr='font-size' value='10' />
+            <format attr='color' value='#6B7280' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='font-size' value='10' />
+            <format attr='color' value='#6B7280' />
+          </style-rule>
+          <style-rule element='worksheet'>
+            <format attr='font-size' value='10' />
+          </style-rule>
+
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Text' />
+            <encodings>
+              <text column='[federated.lp_etl].[Multiple Values]' />
+            </encodings>
+
+            <style>
+              <style-rule element='mark'>
+
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>([federated.lp_etl].[none:package_name:nk] / [federated.lp_etl].[none:statut:nk])</rows>
+        <cols>[federated.lp_etl].[:Measure Names]</cols>
+      </table>
+      <simple-id uuid='{A7CD3E12-7936-481C-9121-A015797B5E96}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard name="1 · Le choc">
+      <style>
+        <style-rule element='table'>
+          <format attr='background-color' value='#FAF7F2' />
+        </style-rule>
+      </style>
+      <size maxheight='900' maxwidth='1600' minheight='900' minwidth='1600' />
+      <zones>
+        <zone h='100000' id='108' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone-style><format attr='background-color' value='#FAF7F2' /><format attr='border-style' value='none' /><format attr='margin' value='0' /></zone-style>
+        </zone>
+            <zone h='556' w='3500' x='2500' y='3778' id='101' type-v2='empty'><zone-style><format attr='background-color' value='#C2410C' /><format attr='border-style' value='none' /><format attr='margin' value='0' /></zone-style></zone>
+            <zone h='3333' w='43750' x='2500' y='4889' id='102' type-v2='text'><formatted-text><run fontcolor='#C2410C' fontname='Tableau Semibold' fontsize='9' bold='true'>D1</run><run fontcolor='#6B7280' fontname='Tableau Semibold' fontsize='9' bold='true'>   LA LOTERIE DE LA PLUIE</run></formatted-text><zone-style><format attr='border-style' value='none' /><format attr='margin' value='0' /><format attr='padding' value='4' /></zone-style></zone>
+            <zone h='6000' w='75000' x='2500' y='8000' id='103' type-v2='text'><formatted-text><run fontcolor='#1F2937' fontname='Tableau Semibold' fontsize='22' bold='true'>Une récolte qui s'effondre en une saison</run></formatted-text><zone-style><format attr='border-style' value='none' /><format attr='margin' value='0' /><format attr='padding' value='4' /></zone-style></zone>
+            <zone h='4444' w='81250' x='2500' y='13778' id='104' type-v2='text'><formatted-text><run fontcolor='#6B7280' fontname='Tableau Book' fontsize='10'>Production de blé du Maroc par campagne. En ocre, les campagnes classées sèches par l'entrepôt (pluie nettement sous la normale).</run></formatted-text><zone-style><format attr='border-style' value='none' /><format attr='margin' value='0' /><format attr='padding' value='4' /></zone-style></zone>
+            <zone h='2889' w='95000' x='2500' y='96444' id='105' type-v2='text'><formatted-text><run fontcolor='#9CA3AF' fontname='Tableau Book' fontsize='8'>Sources : FAO (FAOSTAT), Banque mondiale (pluie), Ministère de l'Agriculture · entrepôt dw_pluie (SQL Server 2025) · ETL SSIS · ISGA 2026</run></formatted-text><zone-style><format attr='border-style' value='none' /><format attr='margin' value='0' /><format attr='padding' value='4' /></zone-style></zone>
+            <zone h='75556' w='27500' x='2500' y='18889' id='106' is-fixed='true' name="D1 · Chiffre clé" show-title='false'><zone-style><format attr='background-color' value='#FFFFFF' /><format attr='border-color' value='#E7E2D8' /><format attr='border-style' value='solid' /><format attr='border-width' value='1' /><format attr='margin' value='0' /><format attr='padding' value='26' /></zone-style></zone>
+            <zone h='75556' w='66250' x='31250' y='18889' id='107' is-fixed='true' name="D1 · Barres" show-title='false'><zone-style><format attr='background-color' value='#FFFFFF' /><format attr='border-color' value='#E7E2D8' /><format attr='border-style' value='solid' /><format attr='border-width' value='1' /><format attr='margin' value='0' /><format attr='padding' value='14' /></zone-style></zone>
+      </zones>
+      <simple-id uuid='{FD90C062-9EEA-4A0B-BB2A-7EB55D068C79}' />
+    </dashboard>
+    <dashboard name="2 · La carte">
+      <style>
+        <style-rule element='table'>
+          <format attr='background-color' value='#FAF7F2' />
+        </style-rule>
+      </style>
+      <size maxheight='900' maxwidth='1600' minheight='900' minwidth='1600' />
+      <zones>
+        <zone h='100000' id='116' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone-style><format attr='background-color' value='#FAF7F2' /><format attr='border-style' value='none' /><format attr='margin' value='0' /></zone-style>
+        </zone>
+            <zone h='556' w='3500' x='2500' y='3778' id='109' type-v2='empty'><zone-style><format attr='background-color' value='#C2410C' /><format attr='border-style' value='none' /><format attr='margin' value='0' /></zone-style></zone>
+            <zone h='3333' w='43750' x='2500' y='4889' id='110' type-v2='text'><formatted-text><run fontcolor='#C2410C' fontname='Tableau Semibold' fontsize='9' bold='true'>D2</run><run fontcolor='#6B7280' fontname='Tableau Semibold' fontsize='9' bold='true'>   LA LOTERIE DE LA PLUIE</run></formatted-text><zone-style><format attr='border-style' value='none' /><format attr='margin' value='0' /><format attr='padding' value='4' /></zone-style></zone>
+            <zone h='6000' w='75000' x='2500' y='8000' id='111' type-v2='text'><formatted-text><run fontcolor='#1F2937' fontname='Tableau Semibold' fontsize='22' bold='true'>Maroc : 2e récolte la plus instable sur 19</run></formatted-text><zone-style><format attr='border-style' value='none' /><format attr='margin' value='0' /><format attr='padding' value='4' /></zone-style></zone>
+            <zone h='4444' w='81250' x='2500' y='13778' id='112' type-v2='text'><formatted-text><run fontcolor='#6B7280' fontname='Tableau Book' fontsize='10'>Volatilité du blé : écart-type des variations annuelles, 19 pays. Carte fixe, classement en direct.</run></formatted-text><zone-style><format attr='border-style' value='none' /><format attr='margin' value='0' /><format attr='padding' value='4' /></zone-style></zone>
+            <zone h='2889' w='95000' x='2500' y='96444' id='113' type-v2='text'><formatted-text><run fontcolor='#9CA3AF' fontname='Tableau Book' fontsize='8'>Sources : FAO (FAOSTAT), Banque mondiale (pluie), Ministère de l'Agriculture · entrepôt dw_pluie (SQL Server 2025) · ETL SSIS · ISGA 2026</run></formatted-text><zone-style><format attr='border-style' value='none' /><format attr='margin' value='0' /><format attr='padding' value='4' /></zone-style></zone>
+            <zone h='75556' w='67500' x='2500' y='18889' id='114' is-centered='1' is-scaled='1' param='C:/Users/Usuario/Desktop/PROJECTS/5-SCHOOL-ISGA/isga-bi-project-dataset/tableau/carte_D2_maroc.png' type-v2='bitmap'><zone-style><format attr='background-color' value='#FFFFFF' /><format attr='border-color' value='#E7E2D8' /><format attr='border-style' value='solid' /><format attr='border-width' value='1' /><format attr='margin' value='0' /><format attr='padding' value='6' /></zone-style></zone>
+            <zone h='75556' w='26250' x='71250' y='18889' id='115' is-fixed='true' name="D2 · Classement" show-title='false'><zone-style><format attr='background-color' value='#FFFFFF' /><format attr='border-color' value='#E7E2D8' /><format attr='border-style' value='solid' /><format attr='border-width' value='1' /><format attr='margin' value='0' /><format attr='padding' value='14' /></zone-style></zone>
+      </zones>
+      <simple-id uuid='{C446A3A1-E67A-4B25-BCB5-4681E1C670D4}' />
+    </dashboard>
+    <dashboard name="3 · Le pourquoi">
+      <style>
+        <style-rule element='table'>
+          <format attr='background-color' value='#FAF7F2' />
+        </style-rule>
+      </style>
+      <size maxheight='900' maxwidth='1600' minheight='900' minwidth='1600' />
+      <zones>
+        <zone h='100000' id='124' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone-style><format attr='background-color' value='#FAF7F2' /><format attr='border-style' value='none' /><format attr='margin' value='0' /></zone-style>
+        </zone>
+            <zone h='556' w='3500' x='2500' y='3778' id='117' type-v2='empty'><zone-style><format attr='background-color' value='#C2410C' /><format attr='border-style' value='none' /><format attr='margin' value='0' /></zone-style></zone>
+            <zone h='3333' w='43750' x='2500' y='4889' id='118' type-v2='text'><formatted-text><run fontcolor='#C2410C' fontname='Tableau Semibold' fontsize='9' bold='true'>D3</run><run fontcolor='#6B7280' fontname='Tableau Semibold' fontsize='9' bold='true'>   LA LOTERIE DE LA PLUIE</run></formatted-text><zone-style><format attr='border-style' value='none' /><format attr='margin' value='0' /><format attr='padding' value='4' /></zone-style></zone>
+            <zone h='6000' w='75000' x='2500' y='8000' id='119' type-v2='text'><formatted-text><run fontcolor='#1F2937' fontname='Tableau Semibold' fontsize='22' bold='true'>Plus la pluie varie, plus la récolte est une loterie</run></formatted-text><zone-style><format attr='border-style' value='none' /><format attr='margin' value='0' /><format attr='padding' value='4' /></zone-style></zone>
+            <zone h='4444' w='81250' x='2500' y='13778' id='120' type-v2='text'><formatted-text><run fontcolor='#6B7280' fontname='Tableau Book' fontsize='10'>Chaque cercle est un pays. Horizontal : variabilité de la pluie. Vertical : volatilité du blé. Taille : part des terres irriguées.</run></formatted-text><zone-style><format attr='border-style' value='none' /><format attr='margin' value='0' /><format attr='padding' value='4' /></zone-style></zone>
+            <zone h='2889' w='95000' x='2500' y='96444' id='121' type-v2='text'><formatted-text><run fontcolor='#9CA3AF' fontname='Tableau Book' fontsize='8'>Sources : FAO (FAOSTAT), Banque mondiale (pluie), Ministère de l'Agriculture · entrepôt dw_pluie (SQL Server 2025) · ETL SSIS · ISGA 2026</run></formatted-text><zone-style><format attr='border-style' value='none' /><format attr='margin' value='0' /><format attr='padding' value='4' /></zone-style></zone>
+            <zone h='75556' w='67500' x='2500' y='18889' id='122' is-fixed='true' name="D3 · Le pourquoi" show-title='false'><zone-style><format attr='background-color' value='#FFFFFF' /><format attr='border-color' value='#E7E2D8' /><format attr='border-style' value='solid' /><format attr='border-width' value='1' /><format attr='margin' value='0' /><format attr='padding' value='14' /></zone-style></zone>
+            <zone h='75556' w='26250' x='71250' y='18889' id='123' type-v2='text'><formatted-text><run fontcolor='#6B7280' fontname='Tableau Semibold' fontsize='8' bold='true'>CORRÉLATION&#10;</run><run fontcolor='#C2410C' fontname='Tableau Semibold' fontsize='33' bold='true'>r = 0,66&#10;</run><run fontcolor='#1F2937' fontname='Tableau Book' fontsize='10'>entre variabilité de la pluie et volatilité du blé (19 pays).&#10;&#10;</run><run fontcolor='#6B7280' fontname='Tableau Semibold' fontsize='8' bold='true'>La pluie seule explique&#10;</run><run fontcolor='#1F2937' fontname='Tableau Semibold' fontsize='22' bold='true'>R² ≈ 0,44&#10;</run><run fontcolor='#6B7280' fontname='Tableau Book' fontsize='9'>c'est la droite de tendance du graphique (0,66²).&#10;&#10;</run><run fontcolor='#6B7280' fontname='Tableau Semibold' fontsize='8' bold='true'>Pluie + irrigation&#10;</run><run fontcolor='#0E7490' fontname='Tableau Semibold' fontsize='22' bold='true'>R² = 0,51&#10;</run><run fontcolor='#6B7280' fontname='Tableau Book' fontsize='9'>régression à deux variables (rapport, partie 7) : effet de l’irrigation non significatif (t = −1,5).&#10;&#10;</run><run fontcolor='#1F2937' fontname='Tableau Book' fontsize='9'>Lecture : le Maroc (18 % de terres équipées) est en haut à droite ; l’Égypte (99,5 % équipées, très peu de pluie) en bas.</run></formatted-text><zone-style><format attr='background-color' value='#FFFFFF' /><format attr='border-style' value='none' /><format attr='margin' value='0' /><format attr='padding' value='24' /></zone-style></zone>
+      </zones>
+      <simple-id uuid='{7D0DEB16-A049-42F4-9D1C-7053B1A0081F}' />
+    </dashboard>
+    <dashboard name="4 · Explorer">
+      <style>
+        <style-rule element='table'>
+          <format attr='background-color' value='#FAF7F2' />
+        </style-rule>
+      </style>
+      <size maxheight='900' maxwidth='1600' minheight='900' minwidth='1600' />
+      <zones>
+        <zone h='100000' id='134' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone-style><format attr='background-color' value='#FAF7F2' /><format attr='border-style' value='none' /><format attr='margin' value='0' /></zone-style>
+        </zone>
+            <zone h='556' w='3500' x='2500' y='3778' id='125' type-v2='empty'><zone-style><format attr='background-color' value='#C2410C' /><format attr='border-style' value='none' /><format attr='margin' value='0' /></zone-style></zone>
+            <zone h='3333' w='43750' x='2500' y='4889' id='126' type-v2='text'><formatted-text><run fontcolor='#C2410C' fontname='Tableau Semibold' fontsize='9' bold='true'>D4</run><run fontcolor='#6B7280' fontname='Tableau Semibold' fontsize='9' bold='true'>   LA LOTERIE DE LA PLUIE</run></formatted-text><zone-style><format attr='border-style' value='none' /><format attr='margin' value='0' /><format attr='padding' value='4' /></zone-style></zone>
+            <zone h='6000' w='75000' x='2500' y='8000' id='127' type-v2='text'><formatted-text><run fontcolor='#1F2937' fontname='Tableau Semibold' fontsize='22' bold='true'>Explorer une culture, un pays</run></formatted-text><zone-style><format attr='border-style' value='none' /><format attr='margin' value='0' /><format attr='padding' value='4' /></zone-style></zone>
+            <zone h='4444' w='62500' x='2500' y='13778' id='128' type-v2='text'><formatted-text><run fontcolor='#6B7280' fontname='Tableau Book' fontsize='10'>Choisissez une culture et un pays : production (barres) et prix (ligne), puis les rendements des 19 pays.</run></formatted-text><zone-style><format attr='border-style' value='none' /><format attr='margin' value='0' /><format attr='padding' value='4' /></zone-style></zone>
+            <zone h='2889' w='95000' x='2500' y='96444' id='129' type-v2='text'><formatted-text><run fontcolor='#9CA3AF' fontname='Tableau Book' fontsize='8'>Sources : FAO (FAOSTAT), Banque mondiale (pluie), Ministère de l'Agriculture · entrepôt dw_pluie (SQL Server 2025) · ETL SSIS · ISGA 2026</run></formatted-text><zone-style><format attr='border-style' value='none' /><format attr='margin' value='0' /><format attr='padding' value='4' /></zone-style></zone>
+            <zone h='6667' w='15000' x='66250' y='10222' id='130' mode='compact' param='[Parameters].[Param_culture]' type-v2='paramctrl'><zone-style><format attr='background-color' value='#FFFFFF' /><format attr='border-color' value='#E7E2D8' /><format attr='border-style' value='solid' /><format attr='border-width' value='1' /><format attr='margin' value='0' /><format attr='padding' value='4' /></zone-style></zone>
+            <zone h='6667' w='15000' x='82500' y='10222' id='131' mode='compact' param='[Parameters].[Param_pays]' type-v2='paramctrl'><zone-style><format attr='background-color' value='#FFFFFF' /><format attr='border-color' value='#E7E2D8' /><format attr='border-style' value='solid' /><format attr='border-width' value='1' /><format attr='margin' value='0' /><format attr='padding' value='4' /></zone-style></zone>
+            <zone h='30000' w='95000' x='2500' y='18889' id='132' is-fixed='true' name="D4 · Production et prix" show-title='false'><zone-style><format attr='background-color' value='#FFFFFF' /><format attr='border-color' value='#E7E2D8' /><format attr='border-style' value='solid' /><format attr='border-width' value='1' /><format attr='margin' value='0' /><format attr='padding' value='14' /></zone-style></zone>
+            <zone h='43778' w='95000' x='2500' y='50667' id='133' is-fixed='true' name="D4 · Carte de chaleur" show-title='false'><zone-style><format attr='background-color' value='#FFFFFF' /><format attr='border-color' value='#E7E2D8' /><format attr='border-style' value='solid' /><format attr='border-width' value='1' /><format attr='margin' value='0' /><format attr='padding' value='14' /></zone-style></zone>
+      </zones>
+      <simple-id uuid='{028C6038-900F-4E7D-968C-407665114C2A}' />
+    </dashboard>
+    <dashboard name="5 · Qualité des données">
+      <style>
+        <style-rule element='table'>
+          <format attr='background-color' value='#FAF7F2' />
+        </style-rule>
+      </style>
+      <size maxheight='900' maxwidth='1600' minheight='900' minwidth='1600' />
+      <zones>
+        <zone h='100000' id='148' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone-style><format attr='background-color' value='#FAF7F2' /><format attr='border-style' value='none' /><format attr='margin' value='0' /></zone-style>
+        </zone>
+            <zone h='556' w='3500' x='2500' y='3778' id='135' type-v2='empty'><zone-style><format attr='background-color' value='#C2410C' /><format attr='border-style' value='none' /><format attr='margin' value='0' /></zone-style></zone>
+            <zone h='3333' w='43750' x='2500' y='4889' id='136' type-v2='text'><formatted-text><run fontcolor='#C2410C' fontname='Tableau Semibold' fontsize='9' bold='true'>D5</run><run fontcolor='#6B7280' fontname='Tableau Semibold' fontsize='9' bold='true'>   LA LOTERIE DE LA PLUIE</run></formatted-text><zone-style><format attr='border-style' value='none' /><format attr='margin' value='0' /><format attr='padding' value='4' /></zone-style></zone>
+            <zone h='6000' w='75000' x='2500' y='8000' id='137' type-v2='text'><formatted-text><run fontcolor='#1F2937' fontname='Tableau Semibold' fontsize='22' bold='true'>Des chiffres qu'on peut vérifier</run></formatted-text><zone-style><format attr='border-style' value='none' /><format attr='margin' value='0' /><format attr='padding' value='4' /></zone-style></zone>
+            <zone h='4444' w='81250' x='2500' y='13778' id='138' type-v2='text'><formatted-text><run fontcolor='#6B7280' fontname='Tableau Book' fontsize='10'>Contrôle croisé FAO ↔ ministère de l'Agriculture (Maroc), codes qualité FAO et dernière exécution de l'ETL SSIS.</run></formatted-text><zone-style><format attr='border-style' value='none' /><format attr='margin' value='0' /><format attr='padding' value='4' /></zone-style></zone>
+            <zone h='2889' w='95000' x='2500' y='96444' id='139' type-v2='text'><formatted-text><run fontcolor='#9CA3AF' fontname='Tableau Book' fontsize='8'>Sources : FAO (FAOSTAT), Banque mondiale (pluie), Ministère de l'Agriculture · entrepôt dw_pluie (SQL Server 2025) · ETL SSIS · ISGA 2026</run></formatted-text><zone-style><format attr='border-style' value='none' /><format attr='margin' value='0' /><format attr='padding' value='4' /></zone-style></zone>
+            <zone h='15111' w='18125' x='2500' y='18444' id='140' type-v2='text'><formatted-text><run fontcolor='#6B7280' fontname='Tableau Semibold' fontsize='8' bold='true'>RAPPROCHEMENTS&#10;</run><run fontcolor='#1F2937' fontname='Tableau Semibold' fontsize='21' bold='true'>120</run><run fontcolor='#6B7280' fontname='Tableau Book' fontsize='8'>&#10;10 cultures × 12 campagnes</run></formatted-text><zone-style><format attr='background-color' value='#FFFFFF' /><format attr='border-style' value='none' /><format attr='margin' value='0' /><format attr='padding' value='14' /></zone-style></zone>
+            <zone h='15111' w='18125' x='21625' y='18444' id='141' type-v2='text'><formatted-text><run fontcolor='#6B7280' fontname='Tableau Semibold' fontsize='8' bold='true'>IDENTIQUES&#10;</run><run fontcolor='#0E7490' fontname='Tableau Semibold' fontsize='21' bold='true'>108</run><run fontcolor='#6B7280' fontname='Tableau Book' fontsize='8'>&#10;écart &lt; 0,05 %</run></formatted-text><zone-style><format attr='background-color' value='#FFFFFF' /><format attr='border-style' value='none' /><format attr='margin' value='0' /><format attr='padding' value='14' /></zone-style></zone>
+            <zone h='15111' w='18125' x='40750' y='18444' id='142' type-v2='text'><formatted-text><run fontcolor='#6B7280' fontname='Tableau Semibold' fontsize='8' bold='true'>ALERTES &gt; 10 %&#10;</run><run fontcolor='#C2410C' fontname='Tableau Semibold' fontsize='21' bold='true'>3</run><run fontcolor='#6B7280' fontname='Tableau Book' fontsize='8'>&#10;raisins 2011, 2012 · maïs 2012</run></formatted-text><zone-style><format attr='background-color' value='#FFFFFF' /><format attr='border-style' value='none' /><format attr='margin' value='0' /><format attr='padding' value='14' /></zone-style></zone>
+            <zone h='15111' w='18125' x='59875' y='18444' id='143' type-v2='text'><formatted-text><run fontcolor='#6B7280' fontname='Tableau Semibold' fontsize='8' bold='true'>CHIFFRES OFFICIELS&#10;</run><run fontcolor='#1F2937' fontname='Tableau Semibold' fontsize='21' bold='true'>90,5 %</run><run fontcolor='#6B7280' fontname='Tableau Book' fontsize='8'>&#10;des lignes FAO (code A)</run></formatted-text><zone-style><format attr='background-color' value='#FFFFFF' /><format attr='border-style' value='none' /><format attr='margin' value='0' /><format attr='padding' value='14' /></zone-style></zone>
+            <zone h='15111' w='18500' x='79000' y='18444' id='144' type-v2='text'><formatted-text><run fontcolor='#6B7280' fontname='Tableau Semibold' fontsize='8' bold='true'>ETL&#10;</run><run fontcolor='#0E7490' fontname='Tableau Semibold' fontsize='21' bold='true'>8 / 8</run><run fontcolor='#6B7280' fontname='Tableau Book' fontsize='8'>&#10;packages OK · 13 + 5 tests</run></formatted-text><zone-style><format attr='background-color' value='#FFFFFF' /><format attr='border-style' value='none' /><format attr='margin' value='0' /><format attr='padding' value='14' /></zone-style></zone>
+            <zone h='59111' w='53750' x='2500' y='35333' id='145' is-fixed='true' name="D5 · Contrôle croisé" show-title='false'><zone-style><format attr='background-color' value='#FFFFFF' /><format attr='border-color' value='#E7E2D8' /><format attr='border-style' value='solid' /><format attr='border-width' value='1' /><format attr='margin' value='0' /><format attr='padding' value='14' /></zone-style></zone>
+            <zone h='24444' w='40250' x='57250' y='35333' id='146' is-fixed='true' name="D5 · Codes qualité" show-title='false'><zone-style><format attr='background-color' value='#FFFFFF' /><format attr='border-color' value='#E7E2D8' /><format attr='border-style' value='solid' /><format attr='border-width' value='1' /><format attr='margin' value='0' /><format attr='padding' value='14' /></zone-style></zone>
+            <zone h='32889' w='40250' x='57250' y='61556' id='147' is-fixed='true' name="D5 · Dernière exécution" show-title='false'><zone-style><format attr='background-color' value='#FFFFFF' /><format attr='border-color' value='#E7E2D8' /><format attr='border-style' value='solid' /><format attr='border-width' value='1' /><format attr='margin' value='0' /><format attr='padding' value='14' /></zone-style></zone>
+      </zones>
+      <simple-id uuid='{AC2D3AA9-5532-40BA-89E0-1068CE2CC975}' />
+    </dashboard>
+        <dashboard name='Story · La loterie de la pluie' type='storyboard'>
+      <style />
+      <size maxheight='1060' maxwidth='1640' minheight='1060' minwidth='1640' sizing-mode='fixed' />
+      <zones>
+        <zone h='100000' id='2' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98490' id='1' param='vert' removable='false' type-v2='layout-flow' w='99024' x='488' y='755'>
+            <zone h='4717' id='3' type-v2='title' w='99024' x='488' y='755' />
+            <zone h='9528' id='4' is-fixed='true' paired-zone-id='5' removable='false' type-v2='flipboard-nav' w='99024' x='488' y='5472' />
+            <zone h='84245' id='5' paired-zone-id='4' removable='false' type-v2='flipboard' w='99024' x='488' y='15000'>
+              <flipboard active-id='5' nav-type='caption' show-nav-arrows='true'>
+                <story-points>
+                  <story-point caption='1 · Le choc : −66 % de blé en une campagne' captured-sheet='1 · Le choc' id='1' />
+                  <story-point caption='2 · La carte : le Maroc, 2e plus instable sur 19' captured-sheet='2 · La carte' id='2' />
+                  <story-point caption='3 · Le pourquoi : pluie et récolte liées (r = 0,66)' captured-sheet='3 · Le pourquoi' id='3' />
+                  <story-point caption='4 · Explorer : chaque culture, chaque pays' captured-sheet='4 · Explorer' id='4' />
+                  <story-point caption='5 · La preuve : 120 contrôles, 3 alertes' captured-sheet='5 · Qualité des données' id='5' />
+                </story-points>
+              </flipboard>
+            </zone>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#444444' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <simple-id uuid='{AD379C13-ADDF-4C7C-80C7-3DDFC0F39FA1}' />
+    </dashboard>
+  </dashboards>
+  <windows saved-dpi-scale-factor='1.5' source-height='44'>
+    <window class='worksheet' name='Contrôle 2016'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='30'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <highlight>
+          <color-one-way>
+            <field>[federated.1guijda0kpjcnn10q7ix201rtru6].[none:annee:qk]</field>
+            <field>[federated.1guijda0kpjcnn10q7ix201rtru6].[none:nom_fr (dim_culture):nk]</field>
+            <field>[federated.1guijda0kpjcnn10q7ix201rtru6].[none:nom_fr:nk]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{7CBD595B-329B-4E67-8697-C5882363444F}' />
+    </window>
+    <window class='worksheet' maximized='true' name='D1 · Barres'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='30'>
+            <card type='title' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='0' param='[federated.1guijda0kpjcnn10q7ix201rtru6].[none:classe:nk]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+        <highlight>
+          <color-one-way>
+            <field>[federated.1guijda0kpjcnn10q7ix201rtru6].[none:campagne:nk]</field>
+            <field>[federated.1guijda0kpjcnn10q7ix201rtru6].[none:classe:nk]</field>
+            <field>[federated.1guijda0kpjcnn10q7ix201rtru6].[none:nom_fr (dim_culture):nk]</field>
+            <field>[federated.1guijda0kpjcnn10q7ix201rtru6].[none:nom_fr:nk]</field>
+          </color-one-way>
+        </highlight>
+      </viewpoint>
+      <simple-id uuid='{50C52A7D-47DA-4EC9-8625-A323B3F01984}' />
+    </window>
+    <window class='worksheet' name="D1 · Chiffre clé">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='30'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+      <simple-id uuid='{5296E927-7C46-425E-A715-FDA2F0CC92A7}' />
+    </window>
+    <window class='worksheet' name="D2 · Classement">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='30'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+      <simple-id uuid='{D0E859A2-F25B-4A2C-B47F-840E3A8F5263}' />
+    </window>
+    <window class='worksheet' name="D3 · Le pourquoi">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='30'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+      <simple-id uuid='{7F9FECEB-AF4B-40BB-9942-C5341EC34E20}' />
+    </window>
+    <window class='worksheet' name="D4 · Production et prix">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='30'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+      <simple-id uuid='{68EBD1C6-7AC9-48D8-A824-BE667E8DECE0}' />
+    </window>
+    <window class='worksheet' name="D4 · Carte de chaleur">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='30'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+      <simple-id uuid='{6DD5C4A8-B252-4AAA-9D3A-8DE64F7BB93A}' />
+    </window>
+    <window class='worksheet' name="D5 · Contrôle croisé">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='30'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+      <simple-id uuid='{58B34728-95BE-4E1B-96BC-BFAB502A279C}' />
+    </window>
+    <window class='worksheet' name="D5 · Codes qualité">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='30'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+      <simple-id uuid='{BEE8FC20-3E67-4306-91A3-39FBC7C7181F}' />
+    </window>
+    <window class='worksheet' name="D5 · Dernière exécution">
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+          <strip size='30'>
+            <card type='title' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='fit-width' />
+      </viewpoint>
+      <simple-id uuid='{925E357E-2B58-4DDB-B5A7-2C570E0F2A9E}' />
+    </window>
+    <window class='dashboard' name="1 · Le choc">
+      <viewpoints>
+        <viewpoint name="D1 · Chiffre clé">
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name="D1 · Barres">
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{298F9AC5-E09F-4C29-83EB-DD4A0BC98355}' />
+    </window>
+    <window class='dashboard' name="2 · La carte">
+      <viewpoints>
+        <viewpoint name="D2 · Classement">
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{C218F44C-7C64-4DE3-BBF5-E70029377E36}' />
+    </window>
+    <window class='dashboard' name="3 · Le pourquoi">
+      <viewpoints>
+        <viewpoint name="D3 · Le pourquoi">
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{13254B9D-6CB8-4D9A-B5F5-E13FCB85CE81}' />
+    </window>
+    <window class='dashboard' name="4 · Explorer">
+      <viewpoints>
+        <viewpoint name="D4 · Production et prix">
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name="D4 · Carte de chaleur">
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{1E99A010-8F10-46A6-9A7E-FD06AD7B2941}' />
+    </window>
+    <window class='dashboard' name="5 · Qualité des données">
+      <viewpoints>
+        <viewpoint name="D5 · Contrôle croisé">
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name="D5 · Codes qualité">
+          <zoom type='entire-view' />
+        </viewpoint>
+        <viewpoint name="D5 · Dernière exécution">
+          <zoom type='fit-width' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{D560A3F4-2933-4202-A98E-B8127A12FD3F}' />
+    </window>
+  </windows>
+</workbook>

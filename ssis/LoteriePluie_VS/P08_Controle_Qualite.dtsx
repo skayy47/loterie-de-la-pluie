@@ -1,0 +1,224 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/20/2026 2:33:12 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="SKAY"
+  DTS:CreatorName="SKAY\Usuario"
+  DTS:Description="Rapprochement FAO &lt;-&gt; ministère pour le Maroc -&gt; dw.fait_controle_maroc ; écarts &gt; 10 % comptés dans l'audit"
+  DTS:DTSID="{6AE1BE44-F4AC-446C-8973-A539134D6A47}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1000.7"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="P08_Controle_Qualite"
+  DTS:ProtectionLevel="0"
+  DTS:VersionGUID="{1C00393A-1916-4134-8B42-9521D0B090C4}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM_dw_pluie]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{042F1C05-64CC-420C-BCA1-85168B403119}"
+      DTS:ObjectName="CM_dw_pluie">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=dw_pluie;Provider=MSOLEDBSQL19.1;Integrated Security=SSPI;Use Encryption for Data=Optional;Application Name=LoteriePluie;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{1DDAB3CD-C151-4705-B2DD-D5A37CEFC4B0}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbEcrites">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{78AD3DC0-1B0C-46A3-9352-8462B9338685}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbLues">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{2B1D7427-C0EB-4D85-9FA9-EE779D7B5C2F}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbRejets">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\SQL Compter les ecarts"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{822C73CF-A6CC-4797-BBA1-2E898FDFA8F5}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Compter les ecarts"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"UPDATE audit.etl_run SET lignes_lues = (SELECT COUNT(*) FROM stg.ministere), lignes_ecrites = (SELECT COUNT(*) FROM dw.fait_controle_maroc), lignes_rejetees = (SELECT COUNT(*) FROM dw.fait_controle_maroc WHERE ABS(ecart_pct) &gt; 10) WHERE run_id = (SELECT MAX(run_id) FROM audit.etl_run WHERE package_name = N'" + @[System::PackageName] + "');"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{042F1C05-64CC-420C-BCA1-85168B403119}"
+          SQLTask:SqlStatementSource="UPDATE audit.etl_run SET lignes_lues = (SELECT COUNT(*) FROM stg.ministere), lignes_ecrites = (SELECT COUNT(*) FROM dw.fait_controle_maroc), lignes_rejetees = (SELECT COUNT(*) FROM dw.fait_controle_maroc WHERE ABS(ecart_pct) &gt; 10) WHERE run_id = (SELECT MAX(run_id) FROM audit.etl_run WHERE package_name = N'P08_Controle_Qualite');" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Debut audit"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{CFB7A586-BF0A-4ECE-AFAC-D53E251B26EB}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Debut audit"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"INSERT INTO audit.etl_run(package_name) VALUES (N'" + @[System::PackageName] + "');"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{042F1C05-64CC-420C-BCA1-85168B403119}"
+          SQLTask:SqlStatementSource="INSERT INTO audit.etl_run(package_name) VALUES (N'P08_Controle_Qualite');" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Fin audit"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{FE7C9A89-9F40-42E2-BD87-816C2EDFF23E}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Fin audit"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"UPDATE audit.etl_run SET fin = SYSDATETIME(), lignes_lues = " + (DT_WSTR,20)@[User::NbLues] + ", lignes_ecrites = " + (DT_WSTR,20)@[User::NbEcrites] + ", lignes_rejetees = " + (DT_WSTR,20)@[User::NbRejets] + ", statut = N'OK' WHERE run_id = (SELECT MAX(run_id) FROM audit.etl_run WHERE package_name = N'" + @[System::PackageName] + "');"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{042F1C05-64CC-420C-BCA1-85168B403119}"
+          SQLTask:SqlStatementSource="UPDATE audit.etl_run SET fin = SYSDATETIME(), lignes_lues = 0, lignes_ecrites = 0, lignes_rejetees = 0, statut = N'OK' WHERE run_id = (SELECT MAX(run_id) FROM audit.etl_run WHERE package_name = N'P08_Controle_Qualite');" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Rapprocher FAO et ministere"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{C15D5D88-D5C9-4663-9037-83F740BAE110}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Rapprocher FAO et ministere"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{042F1C05-64CC-420C-BCA1-85168B403119}"
+          SQLTask:SqlStatementSource="WITH mi AS (&#xA;  SELECT r.fao_item_code, CAST(RIGHT(s.campagne, 4) AS INT) AS annee, SUM(s.valeur) AS prod_min&#xA;  FROM stg.ministere s JOIN ref.produit_ministere r ON r.produit_ministere = s.produit&#xA;  WHERE s.indicateur = N'Production-T (Tonnes)'&#xA;  GROUP BY r.fao_item_code, CAST(RIGHT(s.campagne, 4) AS INT)&#xA;)&#xA;INSERT INTO dw.fait_controle_maroc (culture_sk, annee_sk, production_fao_t, production_ministere_t, ecart_pct)&#xA;SELECT c.culture_sk, mi.annee, f.production_t, mi.prod_min, (mi.prod_min - f.production_t) / NULLIF(f.production_t, 0) * 100&#xA;FROM mi&#xA;JOIN dw.dim_culture c ON c.fao_item_code = mi.fao_item_code&#xA;JOIN dw.dim_pays pa ON pa.iso3 = 'MAR'&#xA;JOIN dw.fait_production f ON f.pays_sk = pa.pays_sk AND f.culture_sk = c.culture_sk AND f.annee_sk = mi.annee;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Vider la cible"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{F69588BB-D6F7-42BD-9A0D-5594C6B1AF00}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Vider la cible"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{042F1C05-64CC-420C-BCA1-85168B403119}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE dw.fait_controle_maroc;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{0049BC7B-7B55-4E82-8617-CE4F6265D3DE\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{0049BC7B-7B55-4E82-8617-CE4F6265D3DE}"
+      DTS:From="Package\SQL Fin audit"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{0049BC7B-7B55-4E82-8617-CE4F6265D3DE}"
+      DTS:To="Package\SQL Compter les ecarts" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{66D46D2C-CCC5-4F4A-8CE2-A59BCD000845\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{66D46D2C-CCC5-4F4A-8CE2-A59BCD000845}"
+      DTS:From="Package\SQL Debut audit"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{66D46D2C-CCC5-4F4A-8CE2-A59BCD000845}"
+      DTS:To="Package\SQL Vider la cible" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{B6C96489-03FA-4042-BB06-2DAC45614BBB\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{B6C96489-03FA-4042-BB06-2DAC45614BBB}"
+      DTS:From="Package\SQL Vider la cible"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{B6C96489-03FA-4042-BB06-2DAC45614BBB}"
+      DTS:To="Package\SQL Rapprocher FAO et ministere" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{FF99D2F0-4A59-4AA8-A977-FDDBD5F5F4F4\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{FF99D2F0-4A59-4AA8-A977-FDDBD5F5F4F4}"
+      DTS:From="Package\SQL Rapprocher FAO et ministere"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{FF99D2F0-4A59-4AA8-A977-FDDBD5F5F4F4}"
+      DTS:To="Package\SQL Fin audit" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{912DEE2C-D273-4286-9672-656B5454355E}"
+      DTS:EventID="0"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{07023066-D981-4017-B9D8-526FF8EDDB1B}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SQL Echec audit"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:DTSID="{3593EFE6-5D77-4047-BED0-7510AC6F849F}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL Echec audit"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="SqlStatementSource">"UPDATE audit.etl_run SET fin = SYSDATETIME(), statut = N'ECHEC' WHERE run_id = (SELECT MAX(run_id) FROM audit.etl_run WHERE package_name = N'" + @[System::PackageName] + "');"</DTS:PropertyExpression>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{042F1C05-64CC-420C-BCA1-85168B403119}"
+              SQLTask:SqlStatementSource="UPDATE audit.etl_run SET fin = SYSDATETIME(), statut = N'ECHEC' WHERE run_id = (SELECT MAX(run_id) FROM audit.etl_run WHERE package_name = N'P08_Controle_Qualite');" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+</DTS:Executable>

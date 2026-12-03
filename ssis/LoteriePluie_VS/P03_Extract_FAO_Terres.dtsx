@@ -1,0 +1,1399 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/20/2026 2:32:42 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="SKAY"
+  DTS:CreatorName="SKAY\Usuario"
+  DTS:Description="FAOSTAT terres cultivées et irriguées -&gt; stg.fao_terres (456 pays-années attendus)"
+  DTS:DTSID="{09FAEFEA-4ECB-40A8-B8F1-43799883865B}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1000.7"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="P03_Extract_FAO_Terres"
+  DTS:ProtectionLevel="0"
+  DTS:VersionGUID="{EF3D61AC-B765-4270-8F66-C0C83514BED8}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM_dw_pluie]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{E0EAF01C-C5DE-42D4-95B6-ED4570EF6ECA}"
+      DTS:ObjectName="CM_dw_pluie">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=dw_pluie;Provider=MSOLEDBSQL19.1;Integrated Security=SSPI;Use Encryption for Data=Optional;Application Name=LoteriePluie;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[FF Inputs_LandUse_E_All_Data_(Normalized)]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{AF15705F-0332-46B1-AF86-74CA9CB576AD}"
+      DTS:ObjectName="FF Inputs_LandUse_E_All_Data_(Normalized)">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[$Project::RawDir] + "tmp\\terres\\Inputs_LandUse_E_All_Data_(Normalized).csv"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x0022_"
+          DTS:CodePage="65001"
+          DTS:ConnectionString="C:\Users\Usuario\Desktop\PROJECTS\5-SCHOOL-ISGA\isga-bi-project-dataset\data\raw\tmp\terres\Inputs_LandUse_E_All_Data_(Normalized).csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Area Code"
+              DTS:DTSID="{BAA6D4D5-53D2-40ED-8B9B-D1CACA4F15A1}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="10"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Area Code (M49)"
+              DTS:DTSID="{0AF1EF9C-A493-42BA-8C81-2AC701E401FF}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="120"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Area"
+              DTS:DTSID="{7DC6FFC8-7D75-4446-8CB9-4BD1308811D6}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Item Code"
+              DTS:DTSID="{9CB6E41D-2627-45B6-A41B-5F44D1E5284A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="200"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Item"
+              DTS:DTSID="{FC47B90C-1630-4E06-8CFF-807B646A6BBB}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Element Code"
+              DTS:DTSID="{F80AEA2F-5297-4858-B9EF-61E9B6C875C0}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="120"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Element"
+              DTS:DTSID="{AB24C928-2541-4802-9CD7-A31C3E33A710}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="10"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Year Code"
+              DTS:DTSID="{B624C4D4-472A-46F9-8929-A0B9CD4FB9C9}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Year"
+              DTS:DTSID="{C42ACAAE-86C8-4A16-BA19-96D721CB60A2}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="20"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Unit"
+              DTS:DTSID="{8F51C385-24A2-411F-9DC9-207B021D3C38}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="131"
+              DTS:DataPrecision="18"
+              DTS:DataScale="4"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Value"
+              DTS:DTSID="{11685D69-984A-4555-AFF9-8A60244456F0}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="4"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Flag"
+              DTS:DTSID="{BA97D297-7E85-4EF8-84D8-62EB460067F1}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="2000"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Note"
+              DTS:DTSID="{22EFD6F8-A28A-4F88-9813-E0DCB0EB6599}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{4EB60A4D-CF6F-49DC-A667-BAF949FA3120}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbEcrites">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{91D02AA7-07D4-4A38-BECC-6A7EFF665061}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbLues">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{F9C2E83F-5359-4217-A228-8EA9E72CC3F8}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbRejets">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT Filtrer et charger"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DTSID="{DDD5B992-56F9-457A-9C75-942385679551}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT Filtrer et charger"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT Filtrer et charger\CSPL Annees et elements"
+              componentClassID="Microsoft.ConditionalSplit"
+              contactInfo="Conditional Split;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Routes data rows to different outputs depending on the content of the data. Use conditions (SSIS expressions) to specify which rows are routed. For example, separate records that need to be cleaned from those that are ready to be loaded or route only a subset of records."
+              name="CSPL Annees et elements"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT Filtrer et charger\CSPL Annees et elements.Inputs[Conditional Split Input]"
+                  description="Input to the Conditional Split Transformation"
+                  name="Conditional Split Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Filtrer et charger\CSPL Annees et elements.Inputs[Conditional Split Input].Columns[Year]"
+                      cachedDataType="i4"
+                      cachedName="Year"
+                      lineageId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Year]" />
+                    <inputColumn
+                      refId="Package\DFT Filtrer et charger\CSPL Annees et elements.Inputs[Conditional Split Input].Columns[Value]"
+                      cachedDataType="numeric"
+                      cachedName="Value"
+                      cachedPrecision="18"
+                      cachedScale="4"
+                      lineageId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Value]" />
+                    <inputColumn
+                      refId="Package\DFT Filtrer et charger\CSPL Annees et elements.Inputs[Conditional Split Input].Columns[Item Code]"
+                      cachedDataType="i4"
+                      cachedName="Item Code"
+                      lineageId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Item Code]" />
+                    <inputColumn
+                      refId="Package\DFT Filtrer et charger\CSPL Annees et elements.Inputs[Conditional Split Input].Columns[Element Code]"
+                      cachedDataType="i4"
+                      cachedName="Element Code"
+                      lineageId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Element Code]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Filtrer et charger\CSPL Annees et elements.Outputs[Garder]"
+                  description="Output 1 of the Conditional Split Transformation"
+                  errorOrTruncationOperation="Computation"
+                  errorRowDisposition="FailComponent"
+                  exclusionGroup="1"
+                  name="Garder"
+                  synchronousInputId="Package\DFT Filtrer et charger\CSPL Annees et elements.Inputs[Conditional Split Input]"
+                  truncationRowDisposition="FailComponent">
+                  <properties>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the expression. This expression version uses lineage identifiers instead of column names."
+                      name="Expression">#{Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Year]} &gt;= @[$Project::AnneeDebut] &amp;&amp; #{Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Year]} &lt;= @[$Project::AnneeFin] &amp;&amp; ![ISNULL](#{Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Value]}) &amp;&amp; (#{Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Item Code]} == 6620 || #{Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Item Code]} == 6690) &amp;&amp; (#{Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Element Code]} == 5110 || #{Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Element Code]} == 7252)</property>
+                    <property
+                      containsID="true"
+                      dataType="System.String"
+                      description="Specifies the friendly version of the expression. This expression version uses column names."
+                      expressionType="Notify"
+                      name="FriendlyExpression">Year &gt;= @[$Project::AnneeDebut] &amp;&amp; Year &lt;= @[$Project::AnneeFin] &amp;&amp; !ISNULL(Value) &amp;&amp; ([Item Code] == 6620 || [Item Code] == 6690) &amp;&amp; ([Element Code] == 5110 || [Element Code] == 7252)</property>
+                    <property
+                      dataType="System.Int32"
+                      description="Specifies the position of the condition in the list of conditions that the transformation evaluates. The evaluation order is from the lowest to the highest value."
+                      name="EvaluationOrder">0</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Filtrer et charger\CSPL Annees et elements.Outputs[Hors perimetre]"
+                  description="Default Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  name="Hors perimetre"
+                  synchronousInputId="Package\DFT Filtrer et charger\CSPL Annees et elements.Inputs[Conditional Split Input]">
+                  <properties>
+                    <property
+                      dataType="System.Boolean"
+                      name="IsDefaultOut">true</property>
+                  </properties>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Filtrer et charger\CSPL Annees et elements.Outputs[Conditional Split Error Output]"
+                  description="Error Output of the Conditional Split Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Conditional Split Error Output"
+                  synchronousInputId="Package\DFT Filtrer et charger\CSPL Annees et elements.Inputs[Conditional Split Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Filtrer et charger\CSPL Annees et elements.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Filtrer et charger\CSPL Annees et elements.Outputs[Conditional Split Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Filtrer et charger\CSPL Annees et elements.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Filtrer et charger\CSPL Annees et elements.Outputs[Conditional Split Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Filtrer et charger\DC Texte en Unicode"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="DC Texte en Unicode"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT Filtrer et charger\DC Texte en Unicode.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Filtrer et charger\DC Texte en Unicode.Inputs[Data Conversion Input].Columns[Unit]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="20"
+                      cachedName="Unit"
+                      lineageId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Unit]" />
+                    <inputColumn
+                      refId="Package\DFT Filtrer et charger\DC Texte en Unicode.Inputs[Data Conversion Input].Columns[Flag]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="4"
+                      cachedName="Flag"
+                      lineageId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Flag]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Filtrer et charger\DC Texte en Unicode.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\DFT Filtrer et charger\DC Texte en Unicode.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Filtrer et charger\DC Texte en Unicode.Outputs[Data Conversion Output].Columns[Unit_u]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="20"
+                      lineageId="Package\DFT Filtrer et charger\DC Texte en Unicode.Outputs[Data Conversion Output].Columns[Unit_u]"
+                      name="Unit_u"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Unit]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Filtrer et charger\DC Texte en Unicode.Outputs[Data Conversion Output].Columns[Flag_u]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="4"
+                      lineageId="Package\DFT Filtrer et charger\DC Texte en Unicode.Outputs[Data Conversion Output].Columns[Flag_u]"
+                      name="Flag_u"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Flag]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Filtrer et charger\DC Texte en Unicode.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\DFT Filtrer et charger\DC Texte en Unicode.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Filtrer et charger\DC Texte en Unicode.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Filtrer et charger\DC Texte en Unicode.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Filtrer et charger\DC Texte en Unicode.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Filtrer et charger\DC Texte en Unicode.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Filtrer et charger\DST stg_fao_terres"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="DST stg_fao_terres"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">stg.fao_terres</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">65001</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">true</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Filtrer et charger\DST stg_fao_terres.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_dw_pluie]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_dw_pluie]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT Filtrer et charger\DST stg_fao_terres.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Filtrer et charger\DST stg_fao_terres.Inputs[OLE DB Destination Input].Columns[Area Code]"
+                      cachedDataType="i4"
+                      cachedName="Area Code"
+                      externalMetadataColumnId="Package\DFT Filtrer et charger\DST stg_fao_terres.Inputs[OLE DB Destination Input].ExternalColumns[area_code]"
+                      lineageId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Area Code]" />
+                    <inputColumn
+                      refId="Package\DFT Filtrer et charger\DST stg_fao_terres.Inputs[OLE DB Destination Input].Columns[Item Code]"
+                      cachedDataType="i4"
+                      cachedName="Item Code"
+                      externalMetadataColumnId="Package\DFT Filtrer et charger\DST stg_fao_terres.Inputs[OLE DB Destination Input].ExternalColumns[item_code]"
+                      lineageId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Item Code]" />
+                    <inputColumn
+                      refId="Package\DFT Filtrer et charger\DST stg_fao_terres.Inputs[OLE DB Destination Input].Columns[Element Code]"
+                      cachedDataType="i4"
+                      cachedName="Element Code"
+                      externalMetadataColumnId="Package\DFT Filtrer et charger\DST stg_fao_terres.Inputs[OLE DB Destination Input].ExternalColumns[element_code]"
+                      lineageId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Element Code]" />
+                    <inputColumn
+                      refId="Package\DFT Filtrer et charger\DST stg_fao_terres.Inputs[OLE DB Destination Input].Columns[Year]"
+                      cachedDataType="i4"
+                      cachedName="Year"
+                      externalMetadataColumnId="Package\DFT Filtrer et charger\DST stg_fao_terres.Inputs[OLE DB Destination Input].ExternalColumns[annee]"
+                      lineageId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Year]" />
+                    <inputColumn
+                      refId="Package\DFT Filtrer et charger\DST stg_fao_terres.Inputs[OLE DB Destination Input].Columns[Value]"
+                      cachedDataType="numeric"
+                      cachedName="Value"
+                      cachedPrecision="18"
+                      cachedScale="4"
+                      externalMetadataColumnId="Package\DFT Filtrer et charger\DST stg_fao_terres.Inputs[OLE DB Destination Input].ExternalColumns[valeur]"
+                      lineageId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Value]" />
+                    <inputColumn
+                      refId="Package\DFT Filtrer et charger\DST stg_fao_terres.Inputs[OLE DB Destination Input].Columns[Unit_u]"
+                      cachedDataType="wstr"
+                      cachedLength="20"
+                      cachedName="Unit_u"
+                      externalMetadataColumnId="Package\DFT Filtrer et charger\DST stg_fao_terres.Inputs[OLE DB Destination Input].ExternalColumns[unite]"
+                      lineageId="Package\DFT Filtrer et charger\DC Texte en Unicode.Outputs[Data Conversion Output].Columns[Unit_u]" />
+                    <inputColumn
+                      refId="Package\DFT Filtrer et charger\DST stg_fao_terres.Inputs[OLE DB Destination Input].Columns[Flag_u]"
+                      cachedDataType="wstr"
+                      cachedLength="4"
+                      cachedName="Flag_u"
+                      externalMetadataColumnId="Package\DFT Filtrer et charger\DST stg_fao_terres.Inputs[OLE DB Destination Input].ExternalColumns[flag]"
+                      lineageId="Package\DFT Filtrer et charger\DC Texte en Unicode.Outputs[Data Conversion Output].Columns[Flag_u]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT Filtrer et charger\DST stg_fao_terres.Inputs[OLE DB Destination Input].ExternalColumns[area_code]"
+                      dataType="i4"
+                      name="area_code" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Filtrer et charger\DST stg_fao_terres.Inputs[OLE DB Destination Input].ExternalColumns[item_code]"
+                      dataType="i4"
+                      name="item_code" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Filtrer et charger\DST stg_fao_terres.Inputs[OLE DB Destination Input].ExternalColumns[element_code]"
+                      dataType="i4"
+                      name="element_code" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Filtrer et charger\DST stg_fao_terres.Inputs[OLE DB Destination Input].ExternalColumns[annee]"
+                      dataType="i4"
+                      name="annee" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Filtrer et charger\DST stg_fao_terres.Inputs[OLE DB Destination Input].ExternalColumns[unite]"
+                      dataType="wstr"
+                      length="20"
+                      name="unite" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Filtrer et charger\DST stg_fao_terres.Inputs[OLE DB Destination Input].ExternalColumns[valeur]"
+                      dataType="numeric"
+                      name="valeur"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Filtrer et charger\DST stg_fao_terres.Inputs[OLE DB Destination Input].ExternalColumns[flag]"
+                      dataType="wstr"
+                      length="4"
+                      name="flag" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Filtrer et charger\DST stg_fao_terres.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT Filtrer et charger\DST stg_fao_terres.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Filtrer et charger\DST stg_fao_terres.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Filtrer et charger\DST stg_fao_terres.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Filtrer et charger\DST stg_fao_terres.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Filtrer et charger\DST stg_fao_terres.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Filtrer et charger\LKP Pays du perimetre"
+              componentClassID="Microsoft.Lookup"
+              contactInfo="Lookup;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;6"
+              description="Joins additional columns to the data flow by looking up values in a table. For example, join to the 'employee id' column the employees table to get 'hire date' and 'employee name'. We recommend this transformation when the lookup table can fit into memory."
+              name="LKP Pays du perimetre"
+              usesDispositions="true"
+              version="6">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the SQL statement that generates the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT fao_code FROM ref.pays</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies a SQL statement that uses parameters to generate the lookup table."
+                  expressionType="Notify"
+                  name="SqlCommandParam"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the type of connection used to access the reference dataset."
+                  name="ConnectionType"
+                  typeConverter="LookupConnectionType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the cache type of the lookup table."
+                  name="CacheType"
+                  typeConverter="CacheType">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies how the Lookup transformation handles rows without matching entries in the reference data set."
+                  name="NoMatchBehavior"
+                  typeConverter="LookupNoMatchBehavior">1</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the percentage of the cache that is allocated for rows with no matching entries in the reference dataset."
+                  name="NoMatchCachePercentage">0</property>
+                <property
+                  dataType="System.Int32"
+                  description="Maximum Memory Usage for Reference Cache on a 32 bit platform."
+                  name="MaxMemoryUsage">25</property>
+                <property
+                  dataType="System.Int64"
+                  description="Maximum Memory Usage for Reference Cache on a 64 bit platform."
+                  name="MaxMemoryUsage64">25</property>
+                <property
+                  dataType="System.String"
+                  description="Indicates whether to reference metadata in an XML format."
+                  name="ReferenceMetadataXml">&lt;referenceMetadata&gt;&lt;referenceColumns&gt;&lt;referenceColumn name="fao_code" dataType="DT_I4" length="0" precision="0" scale="0" codePage="0"/&gt;&lt;/referenceColumns&gt;&lt;/referenceMetadata&gt;</property>
+                <property
+                  containsID="true"
+                  dataType="System.String"
+                  description="Specifies the list of lineage identifiers that map to the parameters that the SQL statement in the SQLCommand property uses. Entries in the list are separated by semicolons."
+                  name="ParameterMap"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Determines whether duplicate keys in the reference data should be treated as errors when full cache mode is used."
+                  name="TreatDuplicateKeysAsError">false</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Filtrer et charger\LKP Pays du perimetre.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_dw_pluie]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_dw_pluie]"
+                  description="Connection manager used to access lookup data."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT Filtrer et charger\LKP Pays du perimetre.Inputs[Lookup Input]"
+                  name="Lookup Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Filtrer et charger\LKP Pays du perimetre.Inputs[Lookup Input].Columns[Area Code]"
+                      cachedDataType="i4"
+                      cachedName="Area Code"
+                      lineageId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Area Code]">
+                      <properties>
+                        <property
+                          dataType="System.String"
+                          description="Specifies the column in the reference table that a column joins."
+                          name="JoinToReferenceColumn">fao_code</property>
+                        <property
+                          dataType="System.Null"
+                          description="Specifies the column in the reference table from which a column is copied."
+                          name="CopyFromReferenceColumn" />
+                      </properties>
+                    </inputColumn>
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Filtrer et charger\LKP Pays du perimetre.Outputs[Lookup Match Output]"
+                  errorOrTruncationOperation="Lookup"
+                  exclusionGroup="1"
+                  name="Lookup Match Output"
+                  synchronousInputId="Package\DFT Filtrer et charger\LKP Pays du perimetre.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Filtrer et charger\LKP Pays du perimetre.Outputs[Lookup No Match Output]"
+                  description="The Lookup output that handles rows with no matching entries in the reference dataset. Use this output when the NoMatchBehavior property is set to &quot;Send rows with no matching entries to the no match output.&quot;"
+                  exclusionGroup="1"
+                  name="Lookup No Match Output"
+                  synchronousInputId="Package\DFT Filtrer et charger\LKP Pays du perimetre.Inputs[Lookup Input]">
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT Filtrer et charger\LKP Pays du perimetre.Outputs[Lookup Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Lookup Error Output"
+                  synchronousInputId="Package\DFT Filtrer et charger\LKP Pays du perimetre.Inputs[Lookup Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Filtrer et charger\LKP Pays du perimetre.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Filtrer et charger\LKP Pays du perimetre.Outputs[Lookup Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Filtrer et charger\LKP Pays du perimetre.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Filtrer et charger\LKP Pays du perimetre.Outputs[Lookup Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Filtrer et charger\RC Lignes ecrites"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+              name="RC Lignes ecrites">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::NbEcrites</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT Filtrer et charger\RC Lignes ecrites.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Filtrer et charger\RC Lignes ecrites.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\DFT Filtrer et charger\RC Lignes ecrites.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Filtrer et charger\RC Lignes lues"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+              name="RC Lignes lues">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::NbLues</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT Filtrer et charger\RC Lignes lues.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Filtrer et charger\RC Lignes lues.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\DFT Filtrer et charger\RC Lignes lues.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Filtrer et charger\Source CSV FAOSTAT"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="1033"
+              name="Source CSV FAOSTAT"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[FF Inputs_LandUse_E_All_Data_(Normalized)]"
+                  connectionManagerRefId="Package.ConnectionManagers[FF Inputs_LandUse_E_All_Data_(Normalized)]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Area Code]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].ExternalColumns[Area Code]"
+                      lineageId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Area Code]"
+                      name="Area Code"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Area Code (M49)]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].ExternalColumns[Area Code (M49)]"
+                      length="10"
+                      lineageId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Area Code (M49)]"
+                      name="Area Code (M49)"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Area]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].ExternalColumns[Area]"
+                      length="120"
+                      lineageId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Area]"
+                      name="Area"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Item Code]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].ExternalColumns[Item Code]"
+                      lineageId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Item Code]"
+                      name="Item Code"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Item]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].ExternalColumns[Item]"
+                      length="200"
+                      lineageId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Item]"
+                      name="Item"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Element Code]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].ExternalColumns[Element Code]"
+                      lineageId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Element Code]"
+                      name="Element Code"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Element]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].ExternalColumns[Element]"
+                      length="120"
+                      lineageId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Element]"
+                      name="Element"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Year Code]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].ExternalColumns[Year Code]"
+                      length="10"
+                      lineageId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Year Code]"
+                      name="Year Code"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Year]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].ExternalColumns[Year]"
+                      lineageId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Year]"
+                      name="Year"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Unit]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].ExternalColumns[Unit]"
+                      length="20"
+                      lineageId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Unit]"
+                      name="Unit"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Value]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].ExternalColumns[Value]"
+                      lineageId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Value]"
+                      name="Value"
+                      precision="18"
+                      scale="4"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Flag]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].ExternalColumns[Flag]"
+                      length="4"
+                      lineageId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Flag]"
+                      name="Flag"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Note]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].ExternalColumns[Note]"
+                      length="2000"
+                      lineageId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].Columns[Note]"
+                      name="Note"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].ExternalColumns[Area Code]"
+                      dataType="i4"
+                      name="Area Code" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].ExternalColumns[Area Code (M49)]"
+                      codePage="65001"
+                      dataType="str"
+                      length="10"
+                      name="Area Code (M49)" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].ExternalColumns[Area]"
+                      codePage="65001"
+                      dataType="str"
+                      length="120"
+                      name="Area" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].ExternalColumns[Item Code]"
+                      dataType="i4"
+                      name="Item Code" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].ExternalColumns[Item]"
+                      codePage="65001"
+                      dataType="str"
+                      length="200"
+                      name="Item" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].ExternalColumns[Element Code]"
+                      dataType="i4"
+                      name="Element Code" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].ExternalColumns[Element]"
+                      codePage="65001"
+                      dataType="str"
+                      length="120"
+                      name="Element" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].ExternalColumns[Year Code]"
+                      codePage="65001"
+                      dataType="str"
+                      length="10"
+                      name="Year Code" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].ExternalColumns[Year]"
+                      dataType="i4"
+                      name="Year" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].ExternalColumns[Unit]"
+                      codePage="65001"
+                      dataType="str"
+                      length="20"
+                      name="Unit" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].ExternalColumns[Value]"
+                      dataType="numeric"
+                      name="Value"
+                      precision="18"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].ExternalColumns[Flag]"
+                      codePage="65001"
+                      dataType="str"
+                      length="4"
+                      name="Flag" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output].ExternalColumns[Note]"
+                      codePage="65001"
+                      dataType="str"
+                      length="2000"
+                      name="Note" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="65001"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT Filtrer et charger.Paths[Data Conversion Output]"
+              endId="Package\DFT Filtrer et charger\RC Lignes ecrites.Inputs[Row Count Input 1]"
+              name="Data Conversion Output"
+              startId="Package\DFT Filtrer et charger\DC Texte en Unicode.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\DFT Filtrer et charger.Paths[Flat File Source Output]"
+              endId="Package\DFT Filtrer et charger\RC Lignes lues.Inputs[Row Count Input 1]"
+              name="Flat File Source Output"
+              startId="Package\DFT Filtrer et charger\Source CSV FAOSTAT.Outputs[Flat File Source Output]" />
+            <path
+              refId="Package\DFT Filtrer et charger.Paths[Garder]"
+              endId="Package\DFT Filtrer et charger\LKP Pays du perimetre.Inputs[Lookup Input]"
+              name="Garder"
+              startId="Package\DFT Filtrer et charger\CSPL Annees et elements.Outputs[Garder]" />
+            <path
+              refId="Package\DFT Filtrer et charger.Paths[Lookup Match Output]"
+              endId="Package\DFT Filtrer et charger\DC Texte en Unicode.Inputs[Data Conversion Input]"
+              name="Lookup Match Output"
+              startId="Package\DFT Filtrer et charger\LKP Pays du perimetre.Outputs[Lookup Match Output]" />
+            <path
+              refId="Package\DFT Filtrer et charger.Paths[Row Count Output 11]"
+              endId="Package\DFT Filtrer et charger\DST stg_fao_terres.Inputs[OLE DB Destination Input]"
+              name="Row Count Output 1"
+              startId="Package\DFT Filtrer et charger\RC Lignes ecrites.Outputs[Row Count Output 1]" />
+            <path
+              refId="Package\DFT Filtrer et charger.Paths[Row Count Output 1]"
+              endId="Package\DFT Filtrer et charger\CSPL Annees et elements.Inputs[Conditional Split Input]"
+              name="Row Count Output 1"
+              startId="Package\DFT Filtrer et charger\RC Lignes lues.Outputs[Row Count Output 1]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\EPT Decompresser le ZIP"
+      DTS:CreationName="Microsoft.ExecuteProcess"
+      DTS:DTSID="{6DF47A36-CE74-4828-8EC6-DE61635609F9}"
+      DTS:ExecutableType="Microsoft.ExecuteProcess"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="EPT Decompresser le ZIP"
+      DTS:TaskContact="Execute Process Task;Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="Arguments">"-NoProfile -ExecutionPolicy Bypass -File \"" + @[$Project::ScriptDir] + "unzip.ps1\" " + "-Zip \"" + @[$Project::RawDir] + "Inputs_LandUse_E_All_Data_(Normalized).zip\" -Dest \"" + @[$Project::RawDir] + "tmp\\terres\""</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <ExecuteProcessData
+          Executable="C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
+          Arguments="-NoProfile -ExecutionPolicy Bypass -File &quot;C:\Users\Usuario\Desktop\PROJECTS\5-SCHOOL-ISGA\isga-bi-project-dataset\ssis\scripts\unzip.ps1&quot; -Zip &quot;C:\Users\Usuario\Desktop\PROJECTS\5-SCHOOL-ISGA\isga-bi-project-dataset\data\raw\Inputs_LandUse_E_All_Data_(Normalized).zip&quot; -Dest &quot;C:\Users\Usuario\Desktop\PROJECTS\5-SCHOOL-ISGA\isga-bi-project-dataset\data\raw\tmp\terres&quot;"
+          TimeOut="600"
+          WindowStyle="Hidden" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Debut audit"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{DCDA8BC6-310B-4581-9250-7A2807DCBCFD}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Debut audit"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"INSERT INTO audit.etl_run(package_name) VALUES (N'" + @[System::PackageName] + "');"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{E0EAF01C-C5DE-42D4-95B6-ED4570EF6ECA}"
+          SQLTask:SqlStatementSource="INSERT INTO audit.etl_run(package_name) VALUES (N'P03_Extract_FAO_Terres');" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Fin audit"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{A55F734E-27FC-486F-A1CD-82EDD1D6CDE7}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Fin audit"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"UPDATE audit.etl_run SET fin = SYSDATETIME(), lignes_lues = " + (DT_WSTR,20)@[User::NbLues] + ", lignes_ecrites = " + (DT_WSTR,20)@[User::NbEcrites] + ", lignes_rejetees = " + (DT_WSTR,20)@[User::NbRejets] + ", statut = N'OK' WHERE run_id = (SELECT MAX(run_id) FROM audit.etl_run WHERE package_name = N'" + @[System::PackageName] + "');"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{E0EAF01C-C5DE-42D4-95B6-ED4570EF6ECA}"
+          SQLTask:SqlStatementSource="UPDATE audit.etl_run SET fin = SYSDATETIME(), lignes_lues = 0, lignes_ecrites = 0, lignes_rejetees = 0, statut = N'OK' WHERE run_id = (SELECT MAX(run_id) FROM audit.etl_run WHERE package_name = N'P03_Extract_FAO_Terres');" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Vider la cible"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{43943011-E2CF-4A6E-942E-D067A2DCBED1}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Vider la cible"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{E0EAF01C-C5DE-42D4-95B6-ED4570EF6ECA}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE stg.fao_terres;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{703DA3BF-406C-4E87-A548-D1776B857775\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{703DA3BF-406C-4E87-A548-D1776B857775}"
+      DTS:From="Package\SQL Vider la cible"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{703DA3BF-406C-4E87-A548-D1776B857775}"
+      DTS:To="Package\DFT Filtrer et charger" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{AD7671BA-8854-46BE-AE7D-459BB30F6C7C\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{AD7671BA-8854-46BE-AE7D-459BB30F6C7C}"
+      DTS:From="Package\SQL Debut audit"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{AD7671BA-8854-46BE-AE7D-459BB30F6C7C}"
+      DTS:To="Package\EPT Decompresser le ZIP" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{C8DF50E9-D8E9-4F7E-866B-1A1292442E6E\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{C8DF50E9-D8E9-4F7E-866B-1A1292442E6E}"
+      DTS:From="Package\DFT Filtrer et charger"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{C8DF50E9-D8E9-4F7E-866B-1A1292442E6E}"
+      DTS:To="Package\SQL Fin audit" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{D0F1837A-F789-434D-A156-9BB16570623C\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{D0F1837A-F789-434D-A156-9BB16570623C}"
+      DTS:From="Package\EPT Decompresser le ZIP"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{D0F1837A-F789-434D-A156-9BB16570623C}"
+      DTS:To="Package\SQL Vider la cible" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{CC54661F-5A9F-4822-9D50-9333CFBA6596}"
+      DTS:EventID="0"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{7EB3EAB8-0578-4716-9578-83CE02DC6DE8}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SQL Echec audit"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:DTSID="{F667CE86-409A-4F5F-BA2D-FD461C16F928}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL Echec audit"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="SqlStatementSource">"UPDATE audit.etl_run SET fin = SYSDATETIME(), statut = N'ECHEC' WHERE run_id = (SELECT MAX(run_id) FROM audit.etl_run WHERE package_name = N'" + @[System::PackageName] + "');"</DTS:PropertyExpression>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{E0EAF01C-C5DE-42D4-95B6-ED4570EF6ECA}"
+              SQLTask:SqlStatementSource="UPDATE audit.etl_run SET fin = SYSDATETIME(), statut = N'ECHEC' WHERE run_id = (SELECT MAX(run_id) FROM audit.etl_run WHERE package_name = N'P03_Extract_FAO_Terres');" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+</DTS:Executable>

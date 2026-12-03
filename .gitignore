@@ -1,0 +1,7 @@
+data/raw/
+*.user
+.vs/
+bin/
+obj/
+__pycache__/
+~*

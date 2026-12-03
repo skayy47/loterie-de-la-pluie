@@ -1,0 +1,342 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/20/2026 2:33:13 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="SKAY"
+  DTS:CreatorName="SKAY\Usuario"
+  DTS:Description="Package maître : recharge tout l'entrepôt de zéro, dans l'ordre"
+  DTS:DTSID="{38E1381A-F7AF-4D48-9199-26CBABA154CE}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1000.7"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="P00_Master"
+  DTS:ProtectionLevel="0"
+  DTS:VersionGUID="{863A28F3-5A64-4F5A-A6BD-46D623015291}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM_dw_pluie]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{E55C74AC-4E35-4B10-B0DA-A0B49550F129}"
+      DTS:ObjectName="CM_dw_pluie">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=dw_pluie;Provider=MSOLEDBSQL19.1;Integrated Security=SSPI;Use Encryption for Data=Optional;Application Name=LoteriePluie;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{0C591DD8-9191-4312-B0CA-7189ED767445}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbEcrites">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{39513A5F-D466-47B1-94F9-EF216CCA3260}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbLues">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{4C9A09E6-E8AC-4A66-9FE4-8C88DD8E4CD6}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbRejets">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\EPKG P01_Extract_FAO_Production"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DTSID="{5026B5CA-7EC3-429F-BE3C-436DFF7198F2}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="EPKG P01_Extract_FAO_Production"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>P01_Extract_FAO_Production.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\EPKG P02_Extract_FAO_Prix"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DTSID="{F937C484-2DAC-40C1-A232-CD863ECD9F76}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="EPKG P02_Extract_FAO_Prix"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>P02_Extract_FAO_Prix.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\EPKG P03_Extract_FAO_Terres"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DTSID="{0AF5D10F-A0F7-4F05-91F6-AA57BA1D1A8B}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="EPKG P03_Extract_FAO_Terres"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>P03_Extract_FAO_Terres.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\EPKG P04_Extract_Pluie_API"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DTSID="{72E93FBF-FE86-4F51-B3D4-9C3828E27988}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="EPKG P04_Extract_Pluie_API"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>P04_Extract_Pluie_API.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\EPKG P05_Extract_Ministere"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DTSID="{F6B3AA9A-DC4B-418B-B983-DE18BD103DE9}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="EPKG P05_Extract_Ministere"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>P05_Extract_Ministere.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\EPKG P06_Load_Dimensions"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DTSID="{FA00BCFF-25D1-4073-96D9-23074BB5FE88}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="EPKG P06_Load_Dimensions"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>P06_Load_Dimensions.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\EPKG P07_Load_Faits"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DTSID="{817B4D88-78CE-42B0-AB34-50C60069154E}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="EPKG P07_Load_Faits"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>P07_Load_Faits.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\EPKG P08_Controle_Qualite"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:DTSID="{AF781ED9-6D50-4756-B155-8509F5DB2C55}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="EPKG P08_Controle_Qualite"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>P08_Controle_Qualite.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Debut audit"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{15ED2B92-3E39-40BC-BECB-69DE0FEC42B9}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Debut audit"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"INSERT INTO audit.etl_run(package_name) VALUES (N'" + @[System::PackageName] + "');"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{E55C74AC-4E35-4B10-B0DA-A0B49550F129}"
+          SQLTask:SqlStatementSource="INSERT INTO audit.etl_run(package_name) VALUES (N'P00_Master');" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Fin audit"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{926D228C-16D1-4C86-A786-AB04D8BDA5DA}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Fin audit"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"UPDATE audit.etl_run SET fin = SYSDATETIME(), lignes_lues = " + (DT_WSTR,20)@[User::NbLues] + ", lignes_ecrites = " + (DT_WSTR,20)@[User::NbEcrites] + ", lignes_rejetees = " + (DT_WSTR,20)@[User::NbRejets] + ", statut = N'OK' WHERE run_id = (SELECT MAX(run_id) FROM audit.etl_run WHERE package_name = N'" + @[System::PackageName] + "');"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{E55C74AC-4E35-4B10-B0DA-A0B49550F129}"
+          SQLTask:SqlStatementSource="UPDATE audit.etl_run SET fin = SYSDATETIME(), lignes_lues = 0, lignes_ecrites = 0, lignes_rejetees = 0, statut = N'OK' WHERE run_id = (SELECT MAX(run_id) FROM audit.etl_run WHERE package_name = N'P00_Master');" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{0D5FAC4B-9A68-48C1-AD0B-1137D94194C5\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{0D5FAC4B-9A68-48C1-AD0B-1137D94194C5}"
+      DTS:From="Package\EPKG P02_Extract_FAO_Prix"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{0D5FAC4B-9A68-48C1-AD0B-1137D94194C5}"
+      DTS:To="Package\EPKG P03_Extract_FAO_Terres" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{1B285757-4CA8-4AAA-B05B-10BF1CD1EFC4\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{1B285757-4CA8-4AAA-B05B-10BF1CD1EFC4}"
+      DTS:From="Package\EPKG P03_Extract_FAO_Terres"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{1B285757-4CA8-4AAA-B05B-10BF1CD1EFC4}"
+      DTS:To="Package\EPKG P04_Extract_Pluie_API" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{3524D396-E299-4187-85F8-BA172DCD54A2\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{3524D396-E299-4187-85F8-BA172DCD54A2}"
+      DTS:From="Package\EPKG P01_Extract_FAO_Production"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{3524D396-E299-4187-85F8-BA172DCD54A2}"
+      DTS:To="Package\EPKG P02_Extract_FAO_Prix" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{38050D32-353D-4850-8B26-EE4740060A59\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{38050D32-353D-4850-8B26-EE4740060A59}"
+      DTS:From="Package\EPKG P04_Extract_Pluie_API"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{38050D32-353D-4850-8B26-EE4740060A59}"
+      DTS:To="Package\EPKG P05_Extract_Ministere" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{65AC4DA8-C354-4D76-8A9D-8CAAB7A6E754\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{65AC4DA8-C354-4D76-8A9D-8CAAB7A6E754}"
+      DTS:From="Package\EPKG P08_Controle_Qualite"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{65AC4DA8-C354-4D76-8A9D-8CAAB7A6E754}"
+      DTS:To="Package\SQL Fin audit" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{83D25620-FF50-4C4E-83D4-3FD76173AC77\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{83D25620-FF50-4C4E-83D4-3FD76173AC77}"
+      DTS:From="Package\SQL Debut audit"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{83D25620-FF50-4C4E-83D4-3FD76173AC77}"
+      DTS:To="Package\EPKG P01_Extract_FAO_Production" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{98F3CF4B-77C5-46F4-95DB-B416630E2B4E\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{98F3CF4B-77C5-46F4-95DB-B416630E2B4E}"
+      DTS:From="Package\EPKG P06_Load_Dimensions"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{98F3CF4B-77C5-46F4-95DB-B416630E2B4E}"
+      DTS:To="Package\EPKG P07_Load_Faits" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{B0057223-9042-499F-9EF7-F1BE3B810445\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{B0057223-9042-499F-9EF7-F1BE3B810445}"
+      DTS:From="Package\EPKG P05_Extract_Ministere"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{B0057223-9042-499F-9EF7-F1BE3B810445}"
+      DTS:To="Package\EPKG P06_Load_Dimensions" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{C6C87673-E996-405C-8EEE-0E6E995E025B\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{C6C87673-E996-405C-8EEE-0E6E995E025B}"
+      DTS:From="Package\EPKG P07_Load_Faits"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{C6C87673-E996-405C-8EEE-0E6E995E025B}"
+      DTS:To="Package\EPKG P08_Controle_Qualite" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{7F11B912-2476-47FD-8F29-E9A96904B28A}"
+      DTS:EventID="2097253"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{A93143F8-F8AE-4317-ADCB-BF8257006745}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SQL Echec audit"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:DTSID="{12938CCB-3C8C-4894-9558-AB4AD030742F}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL Echec audit"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="SqlStatementSource">"UPDATE audit.etl_run SET fin = SYSDATETIME(), statut = N'ECHEC' WHERE run_id = (SELECT MAX(run_id) FROM audit.etl_run WHERE package_name = N'" + @[System::PackageName] + "');"</DTS:PropertyExpression>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{E55C74AC-4E35-4B10-B0DA-A0B49550F129}"
+              SQLTask:SqlStatementSource="UPDATE audit.etl_run SET fin = SYSDATETIME(), statut = N'ECHEC' WHERE run_id = (SELECT MAX(run_id) FROM audit.etl_run WHERE package_name = N'P00_Master');" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+</DTS:Executable>

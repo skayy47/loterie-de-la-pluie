@@ -1,0 +1,567 @@
+{
+ "createOrReplace": {
+  "object": {
+   "database": "LoteriePluie_SSAS"
+  },
+  "database": {
+   "name": "LoteriePluie_SSAS",
+   "compatibilityLevel": 1600,
+   "model": {
+    "culture": "fr-FR",
+    "dataSources": [
+     {
+      "name": "dw_pluie",
+      "connectionString": "Provider=MSOLEDBSQL;Data Source=localhost;Initial Catalog=dw_pluie;Integrated Security=SSPI",
+      "impersonationMode": "impersonateServiceAccount"
+     }
+    ],
+    "tables": [
+     {
+      "name": "dim_pays",
+      "columns": [
+       {
+        "name": "pays_sk",
+        "dataType": "int64",
+        "sourceColumn": "pays_sk",
+        "summarizeBy": "none",
+        "isKey": true
+       },
+       {
+        "name": "fao_code",
+        "dataType": "int64",
+        "sourceColumn": "fao_code",
+        "summarizeBy": "none"
+       },
+       {
+        "name": "iso3",
+        "dataType": "string",
+        "sourceColumn": "iso3",
+        "summarizeBy": "none"
+       },
+       {
+        "name": "nom_fr",
+        "dataType": "string",
+        "sourceColumn": "nom_fr",
+        "summarizeBy": "none"
+       },
+       {
+        "name": "region",
+        "dataType": "string",
+        "sourceColumn": "region",
+        "summarizeBy": "none"
+       }
+      ],
+      "partitions": [
+       {
+        "name": "dim_pays",
+        "mode": "import",
+        "source": {
+         "type": "query",
+         "query": "SELECT pays_sk, fao_code, iso3, nom_fr, region FROM dw.dim_pays",
+         "dataSource": "dw_pluie"
+        }
+       }
+      ],
+      "hierarchies": [
+       {
+        "name": "Région - Pays",
+        "levels": [
+         {
+          "name": "region",
+          "ordinal": 0,
+          "column": "region"
+         },
+         {
+          "name": "nom_fr",
+          "ordinal": 1,
+          "column": "nom_fr"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "dim_culture",
+      "columns": [
+       {
+        "name": "culture_sk",
+        "dataType": "int64",
+        "sourceColumn": "culture_sk",
+        "summarizeBy": "none",
+        "isKey": true
+       },
+       {
+        "name": "fao_item_code",
+        "dataType": "int64",
+        "sourceColumn": "fao_item_code",
+        "summarizeBy": "none"
+       },
+       {
+        "name": "nom_fr",
+        "dataType": "string",
+        "sourceColumn": "nom_fr",
+        "summarizeBy": "none"
+       },
+       {
+        "name": "famille",
+        "dataType": "string",
+        "sourceColumn": "famille",
+        "summarizeBy": "none"
+       }
+      ],
+      "partitions": [
+       {
+        "name": "dim_culture",
+        "mode": "import",
+        "source": {
+         "type": "query",
+         "query": "SELECT culture_sk, fao_item_code, nom_fr, famille FROM dw.dim_culture",
+         "dataSource": "dw_pluie"
+        }
+       }
+      ],
+      "hierarchies": [
+       {
+        "name": "Famille - Culture",
+        "levels": [
+         {
+          "name": "famille",
+          "ordinal": 0,
+          "column": "famille"
+         },
+         {
+          "name": "nom_fr",
+          "ordinal": 1,
+          "column": "nom_fr"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "dim_temps",
+      "columns": [
+       {
+        "name": "annee_sk",
+        "dataType": "int64",
+        "sourceColumn": "annee_sk",
+        "summarizeBy": "none",
+        "isKey": true
+       },
+       {
+        "name": "annee",
+        "dataType": "int64",
+        "sourceColumn": "annee",
+        "summarizeBy": "none"
+       },
+       {
+        "name": "decennie",
+        "dataType": "string",
+        "sourceColumn": "decennie",
+        "summarizeBy": "none"
+       },
+       {
+        "name": "campagne",
+        "dataType": "string",
+        "sourceColumn": "campagne",
+        "summarizeBy": "none"
+       }
+      ],
+      "partitions": [
+       {
+        "name": "dim_temps",
+        "mode": "import",
+        "source": {
+         "type": "query",
+         "query": "SELECT annee_sk, annee, decennie, campagne FROM dw.dim_temps",
+         "dataSource": "dw_pluie"
+        }
+       }
+      ],
+      "hierarchies": [
+       {
+        "name": "Décennie - Année",
+        "levels": [
+         {
+          "name": "decennie",
+          "ordinal": 0,
+          "column": "decennie"
+         },
+         {
+          "name": "annee",
+          "ordinal": 1,
+          "column": "annee"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "name": "dim_qualite",
+      "columns": [
+       {
+        "name": "qualite_sk",
+        "dataType": "int64",
+        "sourceColumn": "qualite_sk",
+        "summarizeBy": "none",
+        "isKey": true
+       },
+       {
+        "name": "flag",
+        "dataType": "string",
+        "sourceColumn": "flag",
+        "summarizeBy": "none"
+       },
+       {
+        "name": "libelle",
+        "dataType": "string",
+        "sourceColumn": "libelle",
+        "summarizeBy": "none"
+       }
+      ],
+      "partitions": [
+       {
+        "name": "dim_qualite",
+        "mode": "import",
+        "source": {
+         "type": "query",
+         "query": "SELECT qualite_sk, flag, libelle FROM dw.dim_qualite",
+         "dataSource": "dw_pluie"
+        }
+       }
+      ]
+     },
+     {
+      "name": "fait_production",
+      "columns": [
+       {
+        "name": "pays_sk",
+        "dataType": "int64",
+        "sourceColumn": "pays_sk",
+        "summarizeBy": "none",
+        "isHidden": true
+       },
+       {
+        "name": "culture_sk",
+        "dataType": "int64",
+        "sourceColumn": "culture_sk",
+        "summarizeBy": "none",
+        "isHidden": true
+       },
+       {
+        "name": "annee_sk",
+        "dataType": "int64",
+        "sourceColumn": "annee_sk",
+        "summarizeBy": "none",
+        "isHidden": true
+       },
+       {
+        "name": "qualite_sk",
+        "dataType": "int64",
+        "sourceColumn": "qualite_sk",
+        "summarizeBy": "none",
+        "isHidden": true
+       },
+       {
+        "name": "superficie_ha",
+        "dataType": "double",
+        "sourceColumn": "superficie_ha",
+        "summarizeBy": "none"
+       },
+       {
+        "name": "production_t",
+        "dataType": "double",
+        "sourceColumn": "production_t",
+        "summarizeBy": "none"
+       },
+       {
+        "name": "rendement_kg_ha",
+        "dataType": "double",
+        "sourceColumn": "rendement_kg_ha",
+        "summarizeBy": "none"
+       },
+       {
+        "name": "rendement_calcule",
+        "dataType": "boolean",
+        "sourceColumn": "rendement_calcule",
+        "summarizeBy": "none"
+       }
+      ],
+      "partitions": [
+       {
+        "name": "fait_production",
+        "mode": "import",
+        "source": {
+         "type": "query",
+         "query": "SELECT pays_sk, culture_sk, annee_sk, qualite_sk, superficie_ha, production_t, rendement_kg_ha, rendement_calcule FROM dw.fait_production",
+         "dataSource": "dw_pluie"
+        }
+       }
+      ],
+      "measures": [
+       {
+        "name": "Production (t)",
+        "expression": "SUM ( fait_production[production_t] )",
+        "formatString": "#,0"
+       },
+       {
+        "name": "Rendement (kg/ha)",
+        "expression": "DIVIDE ( [Production (t)], SUM ( fait_production[superficie_ha] ) ) * 1000",
+        "formatString": "#,0"
+       },
+       {
+        "name": "Production N-1 (t)",
+        "expression": "VAR a = MAX ( dim_temps[annee_sk] ) RETURN CALCULATE ( [Production (t)], REMOVEFILTERS ( dim_temps ), dim_temps[annee_sk] = a - 1 )",
+        "formatString": "#,0"
+       },
+       {
+        "name": "Variation annuelle (%)",
+        "expression": "DIVIDE ( [Production (t)] - [Production N-1 (t)], [Production N-1 (t)] ) * 100",
+        "formatString": "0.0"
+       }
+      ]
+     },
+     {
+      "name": "fait_prix",
+      "columns": [
+       {
+        "name": "pays_sk",
+        "dataType": "int64",
+        "sourceColumn": "pays_sk",
+        "summarizeBy": "none",
+        "isHidden": true
+       },
+       {
+        "name": "culture_sk",
+        "dataType": "int64",
+        "sourceColumn": "culture_sk",
+        "summarizeBy": "none",
+        "isHidden": true
+       },
+       {
+        "name": "annee_sk",
+        "dataType": "int64",
+        "sourceColumn": "annee_sk",
+        "summarizeBy": "none",
+        "isHidden": true
+       },
+       {
+        "name": "qualite_sk",
+        "dataType": "int64",
+        "sourceColumn": "qualite_sk",
+        "summarizeBy": "none",
+        "isHidden": true
+       },
+       {
+        "name": "prix_usd_t",
+        "dataType": "double",
+        "sourceColumn": "prix_usd_t",
+        "summarizeBy": "none"
+       }
+      ],
+      "partitions": [
+       {
+        "name": "fait_prix",
+        "mode": "import",
+        "source": {
+         "type": "query",
+         "query": "SELECT pays_sk, culture_sk, annee_sk, qualite_sk, prix_usd_t FROM dw.fait_prix",
+         "dataSource": "dw_pluie"
+        }
+       }
+      ]
+     },
+     {
+      "name": "fait_terres",
+      "columns": [
+       {
+        "name": "pays_sk",
+        "dataType": "int64",
+        "sourceColumn": "pays_sk",
+        "summarizeBy": "none",
+        "isHidden": true
+       },
+       {
+        "name": "annee_sk",
+        "dataType": "int64",
+        "sourceColumn": "annee_sk",
+        "summarizeBy": "none",
+        "isHidden": true
+       },
+       {
+        "name": "terres_cultivees_kha",
+        "dataType": "double",
+        "sourceColumn": "terres_cultivees_kha",
+        "summarizeBy": "none"
+       },
+       {
+        "name": "terres_irriguees_kha",
+        "dataType": "double",
+        "sourceColumn": "terres_irriguees_kha",
+        "summarizeBy": "none"
+       },
+       {
+        "name": "part_irriguee_pct",
+        "dataType": "double",
+        "sourceColumn": "part_irriguee_pct",
+        "summarizeBy": "none"
+       }
+      ],
+      "partitions": [
+       {
+        "name": "fait_terres",
+        "mode": "import",
+        "source": {
+         "type": "query",
+         "query": "SELECT pays_sk, annee_sk, terres_cultivees_kha, terres_irriguees_kha, part_irriguee_pct FROM dw.fait_terres",
+         "dataSource": "dw_pluie"
+        }
+       }
+      ],
+      "measures": [
+       {
+        "name": "Part irriguée (%)",
+        "expression": "AVERAGE ( fait_terres[part_irriguee_pct] )",
+        "formatString": "0.0"
+       }
+      ]
+     },
+     {
+      "name": "fait_climat_campagne",
+      "columns": [
+       {
+        "name": "pays_sk",
+        "dataType": "int64",
+        "sourceColumn": "pays_sk",
+        "summarizeBy": "none",
+        "isHidden": true
+       },
+       {
+        "name": "annee_sk",
+        "dataType": "int64",
+        "sourceColumn": "annee_sk",
+        "summarizeBy": "none",
+        "isHidden": true
+       },
+       {
+        "name": "pluie_mm",
+        "dataType": "double",
+        "sourceColumn": "pluie_mm",
+        "summarizeBy": "none"
+       },
+       {
+        "name": "anomalie_pct",
+        "dataType": "double",
+        "sourceColumn": "anomalie_pct",
+        "summarizeBy": "none"
+       },
+       {
+        "name": "classe",
+        "dataType": "string",
+        "sourceColumn": "classe",
+        "summarizeBy": "none"
+       }
+      ],
+      "partitions": [
+       {
+        "name": "fait_climat_campagne",
+        "mode": "import",
+        "source": {
+         "type": "query",
+         "query": "SELECT pays_sk, annee_sk, pluie_mm, anomalie_pct, classe FROM dw.fait_climat_campagne",
+         "dataSource": "dw_pluie"
+        }
+       }
+      ]
+     }
+    ],
+    "relationships": [
+     {
+      "name": "fait_production_pays_sk",
+      "fromTable": "fait_production",
+      "fromColumn": "pays_sk",
+      "toTable": "dim_pays",
+      "toColumn": "pays_sk"
+     },
+     {
+      "name": "fait_production_culture_sk",
+      "fromTable": "fait_production",
+      "fromColumn": "culture_sk",
+      "toTable": "dim_culture",
+      "toColumn": "culture_sk"
+     },
+     {
+      "name": "fait_production_annee_sk",
+      "fromTable": "fait_production",
+      "fromColumn": "annee_sk",
+      "toTable": "dim_temps",
+      "toColumn": "annee_sk"
+     },
+     {
+      "name": "fait_production_qualite_sk",
+      "fromTable": "fait_production",
+      "fromColumn": "qualite_sk",
+      "toTable": "dim_qualite",
+      "toColumn": "qualite_sk"
+     },
+     {
+      "name": "fait_prix_pays_sk",
+      "fromTable": "fait_prix",
+      "fromColumn": "pays_sk",
+      "toTable": "dim_pays",
+      "toColumn": "pays_sk"
+     },
+     {
+      "name": "fait_prix_culture_sk",
+      "fromTable": "fait_prix",
+      "fromColumn": "culture_sk",
+      "toTable": "dim_culture",
+      "toColumn": "culture_sk"
+     },
+     {
+      "name": "fait_prix_annee_sk",
+      "fromTable": "fait_prix",
+      "fromColumn": "annee_sk",
+      "toTable": "dim_temps",
+      "toColumn": "annee_sk"
+     },
+     {
+      "name": "fait_prix_qualite_sk",
+      "fromTable": "fait_prix",
+      "fromColumn": "qualite_sk",
+      "toTable": "dim_qualite",
+      "toColumn": "qualite_sk"
+     },
+     {
+      "name": "fait_terres_pays_sk",
+      "fromTable": "fait_terres",
+      "fromColumn": "pays_sk",
+      "toTable": "dim_pays",
+      "toColumn": "pays_sk"
+     },
+     {
+      "name": "fait_terres_annee_sk",
+      "fromTable": "fait_terres",
+      "fromColumn": "annee_sk",
+      "toTable": "dim_temps",
+      "toColumn": "annee_sk"
+     },
+     {
+      "name": "fait_climat_campagne_pays_sk",
+      "fromTable": "fait_climat_campagne",
+      "fromColumn": "pays_sk",
+      "toTable": "dim_pays",
+      "toColumn": "pays_sk"
+     },
+     {
+      "name": "fait_climat_campagne_annee_sk",
+      "fromTable": "fait_climat_campagne",
+      "fromColumn": "annee_sk",
+      "toTable": "dim_temps",
+      "toColumn": "annee_sk"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,21 @@
+﻿Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.0.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{C9674DCB-5085-4A16-B785-4C70DD1589BD}") = "LoteriePluie", "LoteriePluie.dtproj", "{6427481A-F0AE-40BB-9E56-04D4EF1211AC}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Development|Default = Development|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6427481A-F0AE-40BB-9E56-04D4EF1211AC}.Development|Default.ActiveCfg = Development
+		{6427481A-F0AE-40BB-9E56-04D4EF1211AC}.Development|Default.Build.0 = Development
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {97DF606F-DAEC-4B92-9435-D8DA56E0165E}
+	EndGlobalSection
+EndGlobal

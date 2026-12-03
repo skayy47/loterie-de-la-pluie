@@ -1,0 +1,679 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="11/20/2026 2:32:48 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="SKAY"
+  DTS:CreatorName="SKAY\Usuario"
+  DTS:Description="API Banque mondiale (CCKP, JSON) -&gt; stg.pluie_mensuelle (5 700 attendues), repli sur la copie locale"
+  DTS:DTSID="{553D2064-8F93-4264-89BF-EE2C5F87C7A0}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1000.7"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="P04_Extract_Pluie_API"
+  DTS:ProtectionLevel="0"
+  DTS:VersionGUID="{99B33889-94AE-4D58-9081-F5E95985B359}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM_dw_pluie]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{82DB2742-1FB9-41EC-B7B8-EACA0E5F1F6D}"
+      DTS:ObjectName="CM_dw_pluie">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=dw_pluie;Provider=MSOLEDBSQL19.1;Integrated Security=SSPI;Use Encryption for Data=Optional;Application Name=LoteriePluie;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[FF pluie_mensuelle]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{567B688A-C8B6-41FF-9579-2F8DA1CB8BE2}"
+      DTS:ObjectName="FF pluie_mensuelle">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[$Project::RawDir] + "tmp\\pluie\\pluie_mensuelle.csv"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x0022_"
+          DTS:CodePage="65001"
+          DTS:ConnectionString="C:\Users\Usuario\Desktop\PROJECTS\5-SCHOOL-ISGA\isga-bi-project-dataset\data\raw\tmp\pluie\pluie_mensuelle.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="3"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="iso3"
+              DTS:DTSID="{53C62A0C-D28E-4BCF-AB3E-821BF1A0526A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="annee"
+              DTS:DTSID="{257A2408-F9C4-4526-9A03-02A64BE6DDC0}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:DataType="3"
+              DTS:TextQualified="True"
+              DTS:ObjectName="mois"
+              DTS:DTSID="{1D6E6986-15C2-4465-987F-9C30B62B495D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:DataType="131"
+              DTS:DataPrecision="10"
+              DTS:DataScale="2"
+              DTS:TextQualified="True"
+              DTS:ObjectName="pluie_mm"
+              DTS:DTSID="{57F8904B-935C-47DB-852C-EEFA5EEC4315}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{2E1438F1-6A6A-42E2-8243-9F282EDA3E2F}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbEcrites">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{1C7F1CC7-F667-4095-AD5C-B9B67D0BB2B4}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbLues">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{E7E9B6D4-6D29-482E-8193-AD3DD74409C3}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="NbRejets">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT Charger la pluie"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DTSID="{47698998-5E12-4BFC-BD14-1B9BB272282D}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT Charger la pluie"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT Charger la pluie\DST stg_pluie_mensuelle"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="DST stg_pluie_mensuelle"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">stg.pluie_mensuelle</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">65001</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">true</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Charger la pluie\DST stg_pluie_mensuelle.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_dw_pluie]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_dw_pluie]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT Charger la pluie\DST stg_pluie_mensuelle.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT Charger la pluie\DST stg_pluie_mensuelle.Inputs[OLE DB Destination Input].Columns[iso3]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="3"
+                      cachedName="iso3"
+                      externalMetadataColumnId="Package\DFT Charger la pluie\DST stg_pluie_mensuelle.Inputs[OLE DB Destination Input].ExternalColumns[iso3]"
+                      lineageId="Package\DFT Charger la pluie\Source CSV pluie.Outputs[Flat File Source Output].Columns[iso3]" />
+                    <inputColumn
+                      refId="Package\DFT Charger la pluie\DST stg_pluie_mensuelle.Inputs[OLE DB Destination Input].Columns[annee]"
+                      cachedDataType="i4"
+                      cachedName="annee"
+                      externalMetadataColumnId="Package\DFT Charger la pluie\DST stg_pluie_mensuelle.Inputs[OLE DB Destination Input].ExternalColumns[annee]"
+                      lineageId="Package\DFT Charger la pluie\Source CSV pluie.Outputs[Flat File Source Output].Columns[annee]" />
+                    <inputColumn
+                      refId="Package\DFT Charger la pluie\DST stg_pluie_mensuelle.Inputs[OLE DB Destination Input].Columns[mois]"
+                      cachedDataType="i4"
+                      cachedName="mois"
+                      externalMetadataColumnId="Package\DFT Charger la pluie\DST stg_pluie_mensuelle.Inputs[OLE DB Destination Input].ExternalColumns[mois]"
+                      lineageId="Package\DFT Charger la pluie\Source CSV pluie.Outputs[Flat File Source Output].Columns[mois]" />
+                    <inputColumn
+                      refId="Package\DFT Charger la pluie\DST stg_pluie_mensuelle.Inputs[OLE DB Destination Input].Columns[pluie_mm]"
+                      cachedDataType="numeric"
+                      cachedName="pluie_mm"
+                      cachedPrecision="10"
+                      cachedScale="2"
+                      externalMetadataColumnId="Package\DFT Charger la pluie\DST stg_pluie_mensuelle.Inputs[OLE DB Destination Input].ExternalColumns[pluie_mm]"
+                      lineageId="Package\DFT Charger la pluie\Source CSV pluie.Outputs[Flat File Source Output].Columns[pluie_mm]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT Charger la pluie\DST stg_pluie_mensuelle.Inputs[OLE DB Destination Input].ExternalColumns[iso3]"
+                      codePage="65001"
+                      dataType="str"
+                      length="3"
+                      name="iso3" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Charger la pluie\DST stg_pluie_mensuelle.Inputs[OLE DB Destination Input].ExternalColumns[annee]"
+                      dataType="i4"
+                      name="annee" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Charger la pluie\DST stg_pluie_mensuelle.Inputs[OLE DB Destination Input].ExternalColumns[mois]"
+                      dataType="i4"
+                      name="mois" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Charger la pluie\DST stg_pluie_mensuelle.Inputs[OLE DB Destination Input].ExternalColumns[pluie_mm]"
+                      dataType="numeric"
+                      name="pluie_mm"
+                      precision="10"
+                      scale="2" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Charger la pluie\DST stg_pluie_mensuelle.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT Charger la pluie\DST stg_pluie_mensuelle.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Charger la pluie\DST stg_pluie_mensuelle.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Charger la pluie\DST stg_pluie_mensuelle.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Charger la pluie\DST stg_pluie_mensuelle.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Charger la pluie\DST stg_pluie_mensuelle.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Charger la pluie\RC Lignes ecrites"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+              name="RC Lignes ecrites">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::NbEcrites</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT Charger la pluie\RC Lignes ecrites.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Charger la pluie\RC Lignes ecrites.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\DFT Charger la pluie\RC Lignes ecrites.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Charger la pluie\RC Lignes lues"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+              name="RC Lignes lues">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::NbLues</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT Charger la pluie\RC Lignes lues.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT Charger la pluie\RC Lignes lues.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\DFT Charger la pluie\RC Lignes lues.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT Charger la pluie\Source CSV pluie"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="1033"
+              name="Source CSV pluie"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT Charger la pluie\Source CSV pluie.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[FF pluie_mensuelle]"
+                  connectionManagerRefId="Package.ConnectionManagers[FF pluie_mensuelle]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT Charger la pluie\Source CSV pluie.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Charger la pluie\Source CSV pluie.Outputs[Flat File Source Output].Columns[iso3]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Charger la pluie\Source CSV pluie.Outputs[Flat File Source Output].ExternalColumns[iso3]"
+                      length="3"
+                      lineageId="Package\DFT Charger la pluie\Source CSV pluie.Outputs[Flat File Source Output].Columns[iso3]"
+                      name="iso3"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Charger la pluie\Source CSV pluie.Outputs[Flat File Source Output].Columns[annee]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Charger la pluie\Source CSV pluie.Outputs[Flat File Source Output].ExternalColumns[annee]"
+                      lineageId="Package\DFT Charger la pluie\Source CSV pluie.Outputs[Flat File Source Output].Columns[annee]"
+                      name="annee"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Charger la pluie\Source CSV pluie.Outputs[Flat File Source Output].Columns[mois]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Charger la pluie\Source CSV pluie.Outputs[Flat File Source Output].ExternalColumns[mois]"
+                      lineageId="Package\DFT Charger la pluie\Source CSV pluie.Outputs[Flat File Source Output].Columns[mois]"
+                      name="mois"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT Charger la pluie\Source CSV pluie.Outputs[Flat File Source Output].Columns[pluie_mm]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT Charger la pluie\Source CSV pluie.Outputs[Flat File Source Output].ExternalColumns[pluie_mm]"
+                      lineageId="Package\DFT Charger la pluie\Source CSV pluie.Outputs[Flat File Source Output].Columns[pluie_mm]"
+                      name="pluie_mm"
+                      precision="10"
+                      scale="2"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT Charger la pluie\Source CSV pluie.Outputs[Flat File Source Output].ExternalColumns[iso3]"
+                      codePage="65001"
+                      dataType="str"
+                      length="3"
+                      name="iso3" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Charger la pluie\Source CSV pluie.Outputs[Flat File Source Output].ExternalColumns[annee]"
+                      dataType="i4"
+                      name="annee" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Charger la pluie\Source CSV pluie.Outputs[Flat File Source Output].ExternalColumns[mois]"
+                      dataType="i4"
+                      name="mois" />
+                    <externalMetadataColumn
+                      refId="Package\DFT Charger la pluie\Source CSV pluie.Outputs[Flat File Source Output].ExternalColumns[pluie_mm]"
+                      dataType="numeric"
+                      name="pluie_mm"
+                      precision="10"
+                      scale="2" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT Charger la pluie\Source CSV pluie.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT Charger la pluie\Source CSV pluie.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="65001"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\DFT Charger la pluie\Source CSV pluie.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\DFT Charger la pluie\Source CSV pluie.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT Charger la pluie\Source CSV pluie.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT Charger la pluie\Source CSV pluie.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT Charger la pluie\Source CSV pluie.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT Charger la pluie.Paths[Flat File Source Output]"
+              endId="Package\DFT Charger la pluie\RC Lignes lues.Inputs[Row Count Input 1]"
+              name="Flat File Source Output"
+              startId="Package\DFT Charger la pluie\Source CSV pluie.Outputs[Flat File Source Output]" />
+            <path
+              refId="Package\DFT Charger la pluie.Paths[Row Count Output 11]"
+              endId="Package\DFT Charger la pluie\DST stg_pluie_mensuelle.Inputs[OLE DB Destination Input]"
+              name="Row Count Output 1"
+              startId="Package\DFT Charger la pluie\RC Lignes ecrites.Outputs[Row Count Output 1]" />
+            <path
+              refId="Package\DFT Charger la pluie.Paths[Row Count Output 1]"
+              endId="Package\DFT Charger la pluie\RC Lignes ecrites.Inputs[Row Count Input 1]"
+              name="Row Count Output 1"
+              startId="Package\DFT Charger la pluie\RC Lignes lues.Outputs[Row Count Output 1]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\EPT Telecharger API Banque mondiale"
+      DTS:CreationName="Microsoft.ExecuteProcess"
+      DTS:DTSID="{084C2727-A683-4A93-8790-98B17DDADAF3}"
+      DTS:ExecutableType="Microsoft.ExecuteProcess"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="EPT Telecharger API Banque mondiale"
+      DTS:TaskContact="Execute Process Task;Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="Arguments">"-NoProfile -ExecutionPolicy Bypass -File \"" + @[$Project::ScriptDir] + "pluie_api.ps1\" " + "-RawDir \"" + @[$Project::RawDir] + ".\" -AnneeDebut " + (DT_WSTR,4)@[$Project::AnneeDebut] + " -AnneeFin " + (DT_WSTR,4)@[$Project::AnneeFin]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <ExecuteProcessData
+          Executable="C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe"
+          Arguments="-NoProfile -ExecutionPolicy Bypass -File &quot;C:\Users\Usuario\Desktop\PROJECTS\5-SCHOOL-ISGA\isga-bi-project-dataset\ssis\scripts\pluie_api.ps1&quot; -RawDir &quot;C:\Users\Usuario\Desktop\PROJECTS\5-SCHOOL-ISGA\isga-bi-project-dataset\data\raw\.&quot; -AnneeDebut 2000 -AnneeFin 2023"
+          TimeOut="600"
+          WindowStyle="Hidden" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Debut audit"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{D7C851C5-4803-4C5C-8142-25D54BD4CCF4}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Debut audit"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"INSERT INTO audit.etl_run(package_name) VALUES (N'" + @[System::PackageName] + "');"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{82DB2742-1FB9-41EC-B7B8-EACA0E5F1F6D}"
+          SQLTask:SqlStatementSource="INSERT INTO audit.etl_run(package_name) VALUES (N'P04_Extract_Pluie_API');" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Fin audit"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{F743D9D7-963A-48FB-BE8C-1A0C30C7F031}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Fin audit"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:PropertyExpression
+        DTS:Name="SqlStatementSource">"UPDATE audit.etl_run SET fin = SYSDATETIME(), lignes_lues = " + (DT_WSTR,20)@[User::NbLues] + ", lignes_ecrites = " + (DT_WSTR,20)@[User::NbEcrites] + ", lignes_rejetees = " + (DT_WSTR,20)@[User::NbRejets] + ", statut = N'OK' WHERE run_id = (SELECT MAX(run_id) FROM audit.etl_run WHERE package_name = N'" + @[System::PackageName] + "');"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{82DB2742-1FB9-41EC-B7B8-EACA0E5F1F6D}"
+          SQLTask:SqlStatementSource="UPDATE audit.etl_run SET fin = SYSDATETIME(), lignes_lues = 0, lignes_ecrites = 0, lignes_rejetees = 0, statut = N'OK' WHERE run_id = (SELECT MAX(run_id) FROM audit.etl_run WHERE package_name = N'P04_Extract_Pluie_API');" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL Vider la cible"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DTSID="{7C3365F6-CC3D-4979-B07A-459136899BAE}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL Vider la cible"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{82DB2742-1FB9-41EC-B7B8-EACA0E5F1F6D}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE stg.pluie_mensuelle;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{56A2258C-3678-46CD-9803-3CB4FA90831C\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{56A2258C-3678-46CD-9803-3CB4FA90831C}"
+      DTS:From="Package\EPT Telecharger API Banque mondiale"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{56A2258C-3678-46CD-9803-3CB4FA90831C}"
+      DTS:To="Package\SQL Vider la cible" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{B088A257-7C7C-4774-9291-8CF5B6AB3755\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{B088A257-7C7C-4774-9291-8CF5B6AB3755}"
+      DTS:From="Package\SQL Vider la cible"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{B088A257-7C7C-4774-9291-8CF5B6AB3755}"
+      DTS:To="Package\DFT Charger la pluie" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{C0E66AF1-C971-487B-9414-30497525F39C\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{C0E66AF1-C971-487B-9414-30497525F39C}"
+      DTS:From="Package\SQL Debut audit"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{C0E66AF1-C971-487B-9414-30497525F39C}"
+      DTS:To="Package\EPT Telecharger API Banque mondiale" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{E9F5E473-0F9C-4AC8-8E7F-D41C4D6043D4\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{E9F5E473-0F9C-4AC8-8E7F-D41C4D6043D4}"
+      DTS:From="Package\DFT Charger la pluie"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{E9F5E473-0F9C-4AC8-8E7F-D41C4D6043D4}"
+      DTS:To="Package\SQL Fin audit" />
+  </DTS:PrecedenceConstraints>
+  <DTS:EventHandlers>
+    <DTS:EventHandler
+      DTS:refId="Package.EventHandlers[OnError]"
+      DTS:CreationName="OnError"
+      DTS:DTSID="{5E5B28F8-3016-4DE9-8456-F5A144FB2DE5}"
+      DTS:EventID="0"
+      DTS:EventName="OnError"
+      DTS:LocaleID="-1">
+      <DTS:Variables>
+        <DTS:Variable
+          DTS:CreationName=""
+          DTS:Description="The propagate property of the event"
+          DTS:DTSID="{1EDA0308-A7A9-41FF-A704-44E13B88232F}"
+          DTS:IncludeInDebugDump="6789"
+          DTS:Namespace="System"
+          DTS:ObjectName="Propagate">
+          <DTS:VariableValue
+            DTS:DataType="11">-1</DTS:VariableValue>
+        </DTS:Variable>
+      </DTS:Variables>
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package.EventHandlers[OnError]\SQL Echec audit"
+          DTS:CreationName="Microsoft.ExecuteSQLTask"
+          DTS:DTSID="{1D163ED5-0995-41BE-BB43-75FD9E4454B3}"
+          DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="SQL Echec audit"
+          DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:PropertyExpression
+            DTS:Name="SqlStatementSource">"UPDATE audit.etl_run SET fin = SYSDATETIME(), statut = N'ECHEC' WHERE run_id = (SELECT MAX(run_id) FROM audit.etl_run WHERE package_name = N'" + @[System::PackageName] + "');"</DTS:PropertyExpression>
+          <DTS:ObjectData>
+            <SQLTask:SqlTaskData
+              SQLTask:Connection="{82DB2742-1FB9-41EC-B7B8-EACA0E5F1F6D}"
+              SQLTask:SqlStatementSource="UPDATE audit.etl_run SET fin = SYSDATETIME(), statut = N'ECHEC' WHERE run_id = (SELECT MAX(run_id) FROM audit.etl_run WHERE package_name = N'P04_Extract_Pluie_API');" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+    </DTS:EventHandler>
+  </DTS:EventHandlers>
+</DTS:Executable>

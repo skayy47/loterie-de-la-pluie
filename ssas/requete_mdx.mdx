@@ -1,0 +1,4 @@
+SELECT [Measures].[Production (t)] ON COLUMNS,
+       NON EMPTY [dim_pays].[nom_fr].[nom_fr].MEMBERS ON ROWS
+FROM [Model]
+WHERE ( [dim_culture].[nom_fr].&[Blé], [dim_temps].[annee_sk].&[2016] )

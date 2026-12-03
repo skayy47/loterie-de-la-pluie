@@ -1,0 +1,31 @@
+    <dashboard name='Story · La loterie de la pluie' type='storyboard'>
+      <style />
+      <size maxheight='1060' maxwidth='1640' minheight='1060' minwidth='1640' sizing-mode='fixed' />
+      <zones>
+        <zone h='100000' id='2' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98490' id='1' param='vert' removable='false' type-v2='layout-flow' w='99024' x='488' y='755'>
+            <zone h='4717' id='3' type-v2='title' w='99024' x='488' y='755' />
+            <zone h='9528' id='4' is-fixed='true' paired-zone-id='5' removable='false' type-v2='flipboard-nav' w='99024' x='488' y='5472' />
+            <zone h='84245' id='5' paired-zone-id='4' removable='false' type-v2='flipboard' w='99024' x='488' y='15000'>
+              <flipboard active-id='5' nav-type='caption' show-nav-arrows='true'>
+                <story-points>
+                  <story-point caption='1 · Le choc : −66 % de blé en une campagne' captured-sheet='1 · Le choc' id='1' />
+                  <story-point caption='2 · La carte : le Maghreb, champion de l&apos;instabilité' captured-sheet='2 · La carte' id='2' />
+                  <story-point caption='3 · Le pourquoi : la pluie fait la loterie (r = 0,66)' captured-sheet='3 · Le pourquoi' id='3' />
+                  <story-point caption='4 · Explorer : chaque culture, chaque pays' captured-sheet='4 · Explorer' id='4' />
+                  <story-point caption='5 · La preuve : 120 contrôles, 3 alertes' captured-sheet='5 · Qualité des données' id='5' />
+                </story-points>
+              </flipboard>
+            </zone>
+          </zone>
+          <zone-style>
+            <format attr='border-color' value='#444444' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+          </zone-style>
+        </zone>
+      </zones>
+      <simple-id uuid='{AD379C13-ADDF-4C7C-80C7-3DDFC0F39FA1}' />
+    </dashboard>
+<!--WINDOW-->

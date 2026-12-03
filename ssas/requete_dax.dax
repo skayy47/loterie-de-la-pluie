@@ -1,0 +1,6 @@
+EVALUATE
+SUMMARIZECOLUMNS ( dim_temps[annee],
+    TREATAS ( { "Maroc" }, dim_pays[nom_fr] ), TREATAS ( { "Blé" }, dim_culture[nom_fr] ),
+    "Production", [Production (t)], "Rendement", [Rendement (kg/ha)],
+    "N-1", [Production N-1 (t)], "Variation", [Variation annuelle (%)], "Irrigation", [Part irriguée (%)] )
+ORDER BY dim_temps[annee]
